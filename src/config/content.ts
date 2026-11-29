@@ -7,7 +7,7 @@ export const heroContent = {
   eyebrow: "Agência digital",
   title: "Sua marca, novos mercados, infinitas possibilidades.",
   subtitle:
-    "Criamos lojas virtuais, sites, landing pages e identidades de marca, e cuidamos das suas redes sociais. Tecnologia, design e estratégia para o seu negócio vender mais no digital.",
+    "Criamos lojas virtuais, sites, landing pages, identidades de marca e cuidamos das suas redes sociais. Tecnologia, design e estratégia para o seu negócio vender mais no digital.",
   support: "Atendimento para todo o Brasil.",
   primaryCta: "Solicitar orçamento",
   secondaryCta: "Conheça os serviços",
