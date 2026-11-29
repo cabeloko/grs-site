@@ -1,45 +1,48 @@
 import { cn } from "@/lib/cn";
-import {
-  LOGO_NODES,
-  LOGO_STROKE_WIDTH,
-  LOGO_TRACE_PATH,
-  LOGO_VIEWBOX,
-} from "./logo-mark";
+import { LOGO_LINES, LOGO_VIEWBOX } from "./logo-mark";
 
 type LogoMarkProps = {
   className?: string;
   /** Texto alternativo. Omitir quando houver texto visível ao lado. */
   title?: string;
+  /**
+   * Espessura do traço em unidades do desenho (1040 de altura). Valores
+   * maiores para tamanhos pequenos; ~13 reproduz a arte original em tamanho
+   * grande.
+   */
+  strokeWidth?: number;
+  /** Desenha os traços em sequência (usado no Hero). */
+  animated?: boolean;
 };
 
-/** Símbolo da GRS (trilha de circuito em forma de "G"). */
-export function LogoMark({ className, title }: LogoMarkProps) {
+/** Símbolo da Tchin Digital: "TCHIN" em traços retos. Usa currentColor. */
+export function LogoMark({ className, title, strokeWidth = 40, animated }: LogoMarkProps) {
   return (
     <svg
       viewBox={LOGO_VIEWBOX}
-      className={cn("shrink-0", className)}
+      className={cn("shrink-0 overflow-visible", className)}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
     >
-      <rect
-        x="0.5"
-        y="0.5"
-        width="31"
-        height="31"
-        rx="7.5"
-        className="fill-surface stroke-line-strong"
-      />
-      <path
-        d={LOGO_TRACE_PATH}
-        fill="none"
-        className="stroke-accent-soft"
-        strokeWidth={LOGO_STROKE_WIDTH}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {LOGO_NODES.map((node) => (
-        <circle key={`${node.cx}-${node.cy}`} {...node} className="fill-cyan" />
+      {LOGO_LINES.map(([x1, y1, x2, y2], i) => (
+        <line
+          key={i}
+          x1={x1}
+          y1={y1}
+          x2={x2}
+          y2={y2}
+          {...(animated
+            ? {
+                pathLength: 1,
+                className: "draw-line",
+                style: { animationDelay: `${150 + i * 90}ms` },
+              }
+            : {})}
+        />
       ))}
     </svg>
   );
@@ -47,28 +50,23 @@ export function LogoMark({ className, title }: LogoMarkProps) {
 
 type LogoProps = {
   className?: string;
-  /** Exibe o descritivo "Soluções Tecnológicas" abaixo do nome. */
-  withDescriptor?: boolean;
+  /** Exibe o nome "tchin digital" ao lado do símbolo. */
+  withWordmark?: boolean;
 };
 
 /**
  * Logotipo completo (símbolo + nome). Para substituir a marca, troque este
  * componente e o arquivo `logo-mark.ts`.
  */
-export function Logo({ className, withDescriptor = true }: LogoProps) {
+export function Logo({ className, withWordmark = true }: LogoProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark className="size-8" />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-lg font-semibold tracking-tight text-fg">
-          GRS
+    <span className={cn("inline-flex items-center gap-3 text-fg", className)}>
+      <LogoMark className="h-9 w-auto" strokeWidth={44} />
+      {withWordmark && (
+        <span className="font-display text-[1.0625rem] leading-none font-semibold tracking-tight lowercase">
+          tchin <span className="font-medium text-muted">digital</span>
         </span>
-        {withDescriptor && (
-          <span className="mt-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-subtle">
-            Soluções Tecnológicas
-          </span>
-        )}
-      </span>
+      )}
     </span>
   );
 }

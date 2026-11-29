@@ -10,12 +10,12 @@
  *   2. Adiciona <meta name="robots" content="noindex"> (os modelos têm nomes,
  *      endereços e números fictícios e não devem aparecer no Google)
  *   3. Adiciona um selo fixo "Modelo de demonstração · dados fictícios" com
- *      link de volta para o site da GRS
+ *      link de volta para o site da Tchin Digital
  *   4. Redireciona todos os links e formulários de WhatsApp do modelo para o
- *      WhatsApp da GRS (src/config/site.ts), com uma mensagem que cita o
+ *      WhatsApp da Tchin Digital (src/config/site.ts), com uma mensagem que cita o
  *      modelo. O título vem de src/config/portfolio.ts (pelo slug) ou do
  *      3º argumento opcional:  npm run modelo -- arquivo.html padaria "padaria"
- *   5. Troca os telefones do modelo pelo da GRS: links tel:, números escritos
+ *   5. Troca os telefones do modelo pelo da Tchin Digital: links tel:, números escritos
  *      na página no formato (00) 0000-0000 / (00) 00000-0000 e o campo
  *      "telephone" dos dados estruturados (JSON-LD)
  *
@@ -41,17 +41,17 @@ const HEAD_SNIPPET = `${HEAD_START}
 <meta name="robots" content="noindex, nofollow">
 ${HEAD_END}`;
 
-/** Mensagem enviada à GRS a partir de um modelo. */
+/** Mensagem enviada à Tchin Digital a partir de um modelo. */
 function whatsappMessage(label?: string) {
   return label
-    ? `Olá! Vi o modelo de site para ${label} no site da GRS e quero um site parecido para o meu negócio.`
-    : "Olá! Vi um modelo de site no site da GRS e quero um site parecido para o meu negócio.";
+    ? `Olá! Vi o modelo de site para ${label} no site da Tchin Digital e quero um site parecido para o meu negócio.`
+    : "Olá! Vi um modelo de site no site da Tchin Digital e quero um site parecido para o meu negócio.";
 }
 
 /**
  * Script inserido depois dos scripts do modelo: troca o destino de todos os
  * links de WhatsApp (wa.me / api.whatsapp.com) e intercepta window.open dos
- * formulários, apontando para o WhatsApp da GRS com a mensagem do modelo.
+ * formulários, apontando para o WhatsApp da Tchin Digital com a mensagem do modelo.
  * Links de telefone (tel:) e textos do modelo não são alterados.
  */
 function whatsappSnippet(label?: string) {
@@ -59,14 +59,14 @@ function whatsappSnippet(label?: string) {
   const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage(label))}`;
   return `<script>
 (function () {
-  var GRS = ${JSON.stringify(url)};
+  var DESTINO = ${JSON.stringify(url)};
   var TEL = ${JSON.stringify(`tel:+${whatsappNumber}`)};
   var FONE = ${JSON.stringify(whatsappDisplay)};
   var WA = /^https?:\\/\\/(wa\\.me|api\\.whatsapp\\.com|web\\.whatsapp\\.com)\\//i;
   var NUMERO = /\\(\\d{2}\\)\\s?\\d{4,5}-\\d{4}/g;
   function trocar() {
     document.querySelectorAll('a[href]').forEach(function (a) {
-      if (WA.test(a.href)) { a.href = GRS; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      if (WA.test(a.href)) { a.href = DESTINO; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       else if (/^tel:/i.test(a.getAttribute('href'))) { a.href = TEL; }
     });
     // Telefones escritos na página (fora de <script> e <style>)
@@ -86,7 +86,7 @@ function whatsappSnippet(label?: string) {
   var abrir = window.open;
   window.open = function (u) {
     var args = Array.prototype.slice.call(arguments);
-    if (typeof u === 'string' && WA.test(u)) args[0] = GRS;
+    if (typeof u === 'string' && WA.test(u)) args[0] = DESTINO;
     return abrir.apply(window, args);
   };
 })();
@@ -100,16 +100,16 @@ ${whatsappSnippet(label)}
 <style>
 /* Evita rolagem lateral no celular (ex.: menu escondido fora da tela) */
 html{overflow-x:clip}
-.grs-selo{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 108px);padding:8px 8px 8px 14px;border-radius:999px;background:rgba(7,10,18,.92);color:#e9edf5;font:500 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);border:1px solid rgba(148,163,184,.25)}
+.grs-selo{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 108px);padding:8px 8px 8px 14px;border-radius:999px;background:rgba(13,16,13,.92);color:#f5f4ee;font:500 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);border:1px solid rgba(245,244,238,.2)}
 .grs-selo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grs-selo a{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:#2e62f5;color:#fff;text-decoration:none;font-weight:600}
-.grs-selo a:hover{background:#2759ec}
-.grs-selo a:focus-visible{outline:2px solid #38d9f0;outline-offset:2px}
+.grs-selo a{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:#f5f4ee;color:#1a3417;text-decoration:none;font-weight:600}
+.grs-selo a:hover{background:#fff}
+.grs-selo a:focus-visible{outline:2px solid #c9d6b8;outline-offset:2px}
 @media print{.grs-selo{display:none}}
 </style>
 <div class="grs-selo" role="note" aria-label="Aviso: modelo de demonstração">
   <span>Modelo de demonstração · dados fictícios</span>
-  <a href="/#modelos">Voltar à GRS</a>
+  <a href="/#modelos">Voltar à Tchin Digital</a>
 </div>
 ${BODY_END}`;
 
@@ -155,7 +155,7 @@ async function main() {
   html = stripBlock(html, HEAD_START, HEAD_END);
   html = stripBlock(html, BODY_START, BODY_END);
 
-  // Telefone dos dados estruturados (JSON-LD) → telefone da GRS
+  // Telefone dos dados estruturados (JSON-LD) → telefone da Tchin Digital
   html = html.replace(/("telephone"\s*:\s*")[^"]*(")/g, `$1${siteConfig.contact.whatsappE164}$2`);
 
   // <head> real (não <header>, nem citações dentro de comentários)

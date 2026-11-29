@@ -1,26 +1,26 @@
-import { CircuitConnector } from "@/components/graphics/CircuitConnector";
 import { Contact } from "@/components/sections/Contact";
 import { Differentials } from "@/components/sections/Differentials";
+import { Ecommerce } from "@/components/sections/Ecommerce";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
+import { Marquee } from "@/components/sections/Marquee";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Process } from "@/components/sections/Process";
 import { Solutions } from "@/components/sections/Solutions";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
 
-/** Landing page da GRS. */
+/** Landing page da Tchin Digital. */
 export default function Home() {
   return (
     <main id="conteudo" tabIndex={-1} className="outline-none">
       <JsonLd data={faqJsonLd()} />
       <Hero />
-      {/* Fio condutor: a trilha do Hero desce até a primeira seção */}
-      <CircuitConnector className="relative -my-16 lg:-my-20" />
+      <Marquee />
       <Solutions />
+      <Ecommerce />
       <Differentials />
       <Portfolio />
-      <CircuitConnector className="relative -my-16" />
       <Process />
       <Contact />
       <Faq />

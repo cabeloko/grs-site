@@ -48,7 +48,7 @@ export function Faq() {
         <Reveal>
           <SectionHeading
             id="faq-title"
-            index="06"
+            index="07"
             eyebrow={faqContent.eyebrow}
             title={faqContent.title}
             className="lg:sticky lg:top-28"

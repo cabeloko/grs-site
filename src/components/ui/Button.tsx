@@ -12,11 +12,11 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-white shadow-[0_0_0_1px_rgb(255_255_255/0.08)_inset,0_8px_24px_-8px_rgb(46_98_245/0.6)] " +
-    "hover:bg-accent-hover hover:shadow-[0_0_0_1px_rgb(255_255_255/0.14)_inset,0_10px_30px_-8px_rgb(56_217_240/0.45)]",
+    "bg-accent text-on-accent shadow-[0_10px_24px_-12px_rgb(26_52_23/0.55)] " +
+    "hover:bg-accent-hover hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-12px_rgb(26_52_23/0.6)]",
   secondary:
-    "border border-line-strong bg-white/[0.02] text-fg hover:border-cyan/50 hover:bg-white/[0.05]",
-  ghost: "text-muted hover:text-fg hover:bg-white/[0.04]",
+    "border border-line-strong bg-surface/0 text-fg hover:border-fg hover:bg-fg/[0.04]",
+  ghost: "text-muted hover:text-fg hover:bg-fg/[0.05]",
 };
 
 const sizes: Record<Size, string> = {

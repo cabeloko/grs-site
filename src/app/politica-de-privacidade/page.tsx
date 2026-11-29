@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "Política de Privacidade",
   description:
-    "Saiba como a GRS – Soluções Tecnológicas trata os dados dos visitantes do site, em conformidade com a LGPD.",
+    "Saiba como a Tchin Digital trata os dados dos visitantes do site, em conformidade com a LGPD.",
   alternates: { canonical: "/politica-de-privacidade" },
 };
 

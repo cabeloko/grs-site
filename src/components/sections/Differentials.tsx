@@ -74,7 +74,7 @@ function DifferentialCard({ item }: { item: Differential }) {
       <div className={cn(isWide && "md:max-w-md")}>
         <Icon
           aria-hidden
-          className="size-5 text-accent-soft transition-colors duration-300 group-hover:text-cyan"
+          className="size-5 text-accent-soft transition-colors duration-300 group-hover:text-glow"
           strokeWidth={1.6}
         />
         <h3
@@ -118,7 +118,7 @@ export function Differentials() {
         <Reveal>
           <SectionHeading
             id="diferenciais-title"
-            index="02"
+            index="03"
             eyebrow={differentialsContent.eyebrow}
             title={differentialsContent.title}
             subtitle={differentialsContent.subtitle}

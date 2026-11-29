@@ -8,6 +8,13 @@ import { getSiteUrl } from "./site-url";
 
 /** Palavras-chave com foco nacional e remoto (sem SEO local de cidade). */
 export const seoKeywords = [
+  "agência digital",
+  "criação de loja virtual",
+  "desenvolvimento de e-commerce",
+  "integração com marketplaces",
+  "gestão de redes sociais",
+  "design de marca",
+  "identidade visual",
   "criação de sites profissionais",
   "desenvolvimento de sites para empresas",
   "criação de landing pages",

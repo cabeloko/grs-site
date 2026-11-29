@@ -1,4 +1,5 @@
 import { Mail, MapPin } from "lucide-react";
+import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
 import { Reveal } from "@/components/motion/Reveal";
 import { Card } from "@/components/ui/Card";
@@ -23,6 +24,13 @@ export function Contact() {
       icon: <WhatsAppIcon />,
     },
     {
+      label: "Instagram",
+      value: contact.instagramHandle,
+      href: siteConfig.social.instagram,
+      external: true,
+      icon: <InstagramIcon />,
+    },
+    {
       label: "E-mail",
       value: contact.email,
       href: `mailto:${contact.email}`,
@@ -37,7 +45,7 @@ export function Contact() {
         <Reveal>
           <SectionHeading
             id="contato-title"
-            index="05"
+            index="06"
             eyebrow={contactContent.eyebrow}
             title={contactContent.title}
             subtitle={contactContent.subtitle}
@@ -68,9 +76,9 @@ export function Contact() {
                       {...(channel.external
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className="group flex min-h-16 items-center gap-4 rounded-2xl border border-line bg-surface px-5 py-4 transition-[border-color,background-color] duration-300 hover:border-accent-soft/40 hover:bg-surface-2"
+                      className="group flex min-h-16 items-center gap-4 rounded-2xl border border-line bg-surface px-5 py-4 transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-line-strong"
                     >
-                      <span className="text-accent-soft transition-colors duration-300 group-hover:text-cyan">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-3 text-accent-soft transition-colors duration-300 group-hover:bg-moss group-hover:text-cream">
                         {channel.icon}
                       </span>
                       <span className="min-w-0">

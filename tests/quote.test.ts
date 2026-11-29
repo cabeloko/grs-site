@@ -12,7 +12,7 @@ const complete: QuoteFormValues = {
   name: "  Maria da Conceição  ",
   company: "Ateliê São João",
   phone: "12981085504",
-  projectType: "Site institucional",
+  projectType: "Site institucional ou one-page",
   segment: "Beleza e estética",
   segmentOther: "",
   goal: "Atrair novos clientes",
@@ -24,12 +24,12 @@ describe("buildQuoteMessage", () => {
   it("monta a mensagem completa no modelo definido", () => {
     expect(buildQuoteMessage(complete)).toBe(
       [
-        "Olá! Gostaria de solicitar um orçamento pelo site da GRS.",
+        "Olá! Gostaria de solicitar um orçamento pelo site da Tchin Digital.",
         "",
         "*Nome:* Maria da Conceição",
         "*Empresa:* Ateliê São João",
         "*WhatsApp:* (12) 98108-5504",
-        "*Tipo de projeto:* Site institucional",
+        "*Tipo de projeto:* Site institucional ou one-page",
         "*Segmento:* Beleza e estética",
         "*Objetivo:* Atrair novos clientes",
         "*Informações adicionais:* Preciso de um site com galeria.\nPrazo: até março.",

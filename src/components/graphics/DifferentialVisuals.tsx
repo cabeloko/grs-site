@@ -4,9 +4,10 @@
  * métricas.
  */
 
-const LINE = "rgb(148 163 184 / 0.22)";
-const SOFT = "rgb(148 163 184 / 0.12)";
-const FILL = "rgb(148 163 184 / 0.06)";
+const LINE = "rgb(13 16 13 / 0.2)";
+const SOFT = "rgb(13 16 13 / 0.1)";
+const FILL = "rgb(39 67 35 / 0.06)";
+const INK = "rgb(13 16 13 / 0.75)";
 
 /** O mesmo layout se reorganizando em desktop, tablet e celular. */
 export function ResponsiveVisual({ className }: { className?: string }) {
@@ -20,23 +21,23 @@ export function ResponsiveVisual({ className }: { className?: string }) {
         fill="none"
         strokeWidth="1.5"
         strokeLinecap="round"
-        className="trace-pulse stroke-cyan"
+        className="trace-pulse stroke-glow"
       />
 
       {/* Desktop */}
-      <rect x="8.5" y="20.5" width="240" height="160" rx="10" fill="#0b101b" stroke={LINE} />
+      <rect x="8.5" y="20.5" width="240" height="160" rx="10" className="fill-bg" stroke={LINE} />
       <line x1="9" y1="40.5" x2="248" y2="40.5" stroke={SOFT} />
-      <rect x="26" y="56" width="120" height="8" rx="3" fill="rgb(233 237 245 / 0.7)" />
+      <rect x="26" y="56" width="120" height="8" rx="3" fill={INK} />
       <rect x="26" y="70" width="84" height="4" rx="2" fill={LINE} />
       {[26, 98, 170].map((x) => (
         <rect key={x} x={x + 0.5} y="94.5" width="62" height="66" rx="6" fill={FILL} stroke={SOFT} />
       ))}
       <path d="M128 181V214H150" stroke={LINE} fill="none" />
-      <circle cx="150" cy="214" r="3" fill="#070a12" className="stroke-cyan" strokeWidth="1.5" />
+      <circle cx="150" cy="214" r="3" className="fill-surface stroke-glow" strokeWidth="1.5" />
 
       {/* Tablet */}
-      <rect x="226.5" y="64.5" width="120" height="160" rx="10" fill="#0b101b" stroke={LINE} />
-      <rect x="240" y="82" width="70" height="7" rx="3" fill="rgb(233 237 245 / 0.7)" />
+      <rect x="226.5" y="64.5" width="120" height="160" rx="10" className="fill-bg" stroke={LINE} />
+      <rect x="240" y="82" width="70" height="7" rx="3" fill={INK} />
       <rect x="240" y="95" width="50" height="4" rx="2" fill={LINE} />
       {[240, 288].map((x) => (
         <rect key={x} x={x + 0.5} y="112.5" width="43" height="48" rx="5" fill={FILL} stroke={SOFT} />
@@ -44,9 +45,9 @@ export function ResponsiveVisual({ className }: { className?: string }) {
       <rect x="240.5" y="168.5" width="91" height="40" rx="5" fill={FILL} stroke={SOFT} />
 
       {/* Celular */}
-      <rect x="330.5" y="100.5" width="76" height="134" rx="12" className="fill-surface-2" stroke="rgb(107 149 255 / 0.55)" />
+      <rect x="330.5" y="100.5" width="76" height="134" rx="12" className="fill-bg" stroke="rgb(39 67 35 / 0.6)" />
       <rect x="358" y="107" width="20" height="3" rx="1.5" fill={LINE} />
-      <rect x="342" y="120" width="44" height="6" rx="3" fill="rgb(233 237 245 / 0.8)" />
+      <rect x="342" y="120" width="44" height="6" rx="3" fill={INK} />
       <rect x="342" y="131" width="32" height="3" rx="1.5" fill={LINE} />
       {[142, 168, 194].map((y) => (
         <rect key={y} x="342.5" y={y + 0.5} width="52" height="20" rx="4" fill={FILL} stroke={SOFT} />
@@ -78,12 +79,12 @@ export function PerformanceVisual({ className }: { className?: string }) {
           width={b.w}
           height="8"
           rx="4"
-          fill={i === 0 ? "#2e62f5" : "rgb(107 149 255 / 0.35)"}
+          fill={i === 0 ? "#274323" : "rgb(39 67 35 / 0.3)"}
         />
       ))}
       <path d="M100 14H150a6 6 0 0 1 6 6V94a6 6 0 0 0 6 6H200" stroke={LINE} fill="none" />
-      <circle cx="200" cy="100" r="7" className="node-halo fill-cyan" />
-      <circle cx="200" cy="100" r="3.5" fill="#070a12" className="stroke-cyan" strokeWidth="1.5" />
+      <circle cx="200" cy="100" r="7" className="node-halo fill-glow" />
+      <circle cx="200" cy="100" r="3.5" className="fill-surface stroke-glow" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -109,11 +110,11 @@ export function RemoteVisual({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 100" className={className} aria-hidden focusable="false">
       <path d={d} stroke={LINE} fill="none" />
-      <path d={d} pathLength={100} fill="none" strokeWidth="1.5" strokeLinecap="round" className="trace-pulse stroke-cyan" />
+      <path d={d} pathLength={100} fill="none" strokeWidth="1.5" strokeLinecap="round" className="trace-pulse stroke-glow" />
       {nodes.map((n, i) => (
         <g key={n.x}>
-          <circle cx={n.x} cy={n.y} r="8" className="node-halo fill-cyan" style={{ animationDelay: `${i * 0.6}s` }} />
-          <circle cx={n.x} cy={n.y} r="4" fill="#070a12" className="stroke-cyan" strokeWidth="1.5" />
+          <circle cx={n.x} cy={n.y} r="8" className="node-halo fill-glow" style={{ animationDelay: `${i * 0.6}s` }} />
+          <circle cx={n.x} cy={n.y} r="4" className="fill-surface stroke-glow" strokeWidth="1.5" />
         </g>
       ))}
     </svg>

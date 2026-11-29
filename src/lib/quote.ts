@@ -134,5 +134,5 @@ export function buildQuoteMessage(values: QuoteFormValues): string {
     .map(([label, value]) => `*${label}:* ${value}`)
     .join("\n");
 
-  return `Olá! Gostaria de solicitar um orçamento pelo site da GRS.\n\n${body}`;
+  return `Olá! Gostaria de solicitar um orçamento pelo site da Tchin Digital.\n\n${body}`;
 }

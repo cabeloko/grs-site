@@ -48,7 +48,7 @@ export function WhatsAppFloat() {
       href={defaultWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Conversar com a GRS pelo WhatsApp (abre em nova aba)"
+      aria-label="Conversar com a Tchin Digital pelo WhatsApp (abre em nova aba)"
       aria-hidden={hidden || undefined}
       tabIndex={hidden ? -1 : undefined}
       data-hidden={hidden || undefined}

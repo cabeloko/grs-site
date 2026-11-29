@@ -2,6 +2,7 @@ import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { InstagramIcon } from "@/components/brand/InstagramIcon";
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
 import { CookiePreferencesButton } from "@/components/consent/CookiePreferencesButton";
 import { Container } from "@/components/ui/Container";
@@ -31,20 +32,16 @@ const linkClass =
 export function Footer() {
   const { contact } = siteConfig;
   const socials = (Object.entries(siteConfig.social) as Array<[SocialNetwork, string]>).filter(
-    ([, url]) => url.trim().length > 0,
+    // O Instagram já aparece na lista de contato
+    ([network, url]) => network !== "instagram" && url.trim().length > 0,
   );
 
   return (
-    <footer className="relative mt-12 border-t border-line">
-      {/* Linha luminosa: o fio condutor termina no rodapé */}
-      <div
-        aria-hidden
-        className="absolute -top-px left-1/2 h-px w-2/3 max-w-xl -translate-x-1/2 bg-gradient-to-r from-transparent via-accent-soft/60 to-transparent"
-      />
+    <footer className="theme-dark theme-ink relative mt-12">
 
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
-          <Link href="/" aria-label="GRS – Soluções Tecnológicas, página inicial" className="inline-flex min-h-11 items-center rounded-lg">
+          <Link href="/" aria-label="Tchin Digital, página inicial" className="inline-flex min-h-11 items-center rounded-lg">
             <Logo />
           </Link>
           <p className="mt-5 text-sm leading-relaxed text-muted">{siteConfig.institutional}</p>
@@ -82,6 +79,20 @@ export function Footer() {
                 <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
               </a>
             </li>
+            {siteConfig.social.instagram && (
+              <li>
+                <a
+                  href={siteConfig.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${linkClass} gap-2.5`}
+                >
+                  <InstagramIcon className="size-4 text-accent-soft" />
+                  {contact.instagramHandle}
+                  <span className="sr-only"> (Instagram, abre em nova aba)</span>
+                </a>
+              </li>
+            )}
             <li>
               <a href={`mailto:${contact.email}`} className={`${linkClass} gap-2.5 break-all`}>
                 <Mail aria-hidden className="size-4 shrink-0 text-accent-soft" />

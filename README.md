@@ -1,7 +1,7 @@
-# GRS – Soluções Tecnológicas
+# Tchin Digital
 
-Site institucional da GRS: criação de sites profissionais e soluções de presença digital,
-com atendimento remoto para todo o Brasil.
+Site da Tchin Digital, agência digital: e-commerce e lojas virtuais, landing pages, sites institucionais,
+gestão de redes sociais e design de marca, com atendimento remoto para todo o Brasil.
 
 **Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 ·
 Motion · Lucide · Vitest · Playwright (apenas desenvolvimento).
@@ -84,16 +84,16 @@ Os modelos são páginas HTML de arquivo único, publicadas em `public/modelos/`
    O script copia o arquivo para `public/modelos/<slug>.html` e adiciona:
    - `<meta name="robots" content="noindex">`, para que os negócios fictícios dos modelos não
      apareçam no Google com o seu domínio;
-   - um selo fixo "Modelo de demonstração · dados fictícios" com link de volta para a GRS;
+   - um selo fixo "Modelo de demonstração · dados fictícios" com link de volta para a Tchin Digital;
    - um script que redireciona todos os links e formulários de WhatsApp do modelo para o WhatsApp
-     da GRS (`src/config/site.ts`), com a mensagem "Olá! Vi o modelo de site para … no site da GRS
+     da Tchin Digital (`src/config/site.ts`), com a mensagem "Olá! Vi o modelo de site para … no site da Tchin Digital
      e quero um site parecido para o meu negócio." O título vem do cadastro em `portfolio.ts`
      (pelo slug) ou de um 3º argumento: `npm run modelo -- arquivo.html padaria "padaria"`;
-   - a troca dos telefones do modelo pelo da GRS: links `tel:`, números escritos na página no
+   - a troca dos telefones do modelo pelo da Tchin Digital: links `tel:`, números escritos na página no
      formato `(00) 0000-0000` / `(00) 00000-0000` e o campo `"telephone"` dos dados estruturados;
    - `overflow-x: clip` no `<html>`, para evitar rolagem lateral no celular.
 
-   Pode ser rodado de novo sobre o mesmo arquivo sem duplicar nada. Se o WhatsApp da GRS mudar,
+   Pode ser rodado de novo sobre o mesmo arquivo sem duplicar nada. Se o WhatsApp da Tchin Digital mudar,
    rode o comando de novo para cada modelo (WhatsApp e telefone são atualizados juntos).
 2. Cadastre o modelo em `src/config/portfolio.ts` (mesmo `slug`, título, categoria, descrição e
    `url: "/modelos/<slug>.html"`).
@@ -203,7 +203,7 @@ src/app/                 Rotas, layout, metadados, OG image, sitemap, robots, ma
 src/components/
   brand/                 Logo, símbolo e ícone de WhatsApp
   consent/               Banner de cookies e carregamento do GA
-  graphics/              Motivo gráfico (trilhas de circuito)
+  graphics/              Ilustrações dos diferenciais
   layout/                Header, rodapé, skip link, botão flutuante
   motion/                Revelação ao rolar
   sections/              Seções da landing page e formulário

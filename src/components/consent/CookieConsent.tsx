@@ -92,7 +92,7 @@ gtag('config', ${JSON.stringify(GA_ID)}, { anonymize_ip: true });`}
           aria-labelledby="cookie-banner-title"
           aria-describedby="cookie-banner-text"
           className={cn(
-            "cookie-banner fixed inset-x-3 bottom-3 z-[60] rounded-2xl border border-line-strong bg-surface-2/95 p-5 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.9)] backdrop-blur-md",
+            "cookie-banner fixed inset-x-3 bottom-3 z-[60] rounded-2xl border border-line-strong bg-surface/95 p-5 shadow-[0_24px_60px_-20px_rgb(13_16_13/0.35)] backdrop-blur-md",
             "sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md",
           )}
         >

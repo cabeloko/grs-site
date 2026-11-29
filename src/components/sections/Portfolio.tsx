@@ -60,14 +60,14 @@ function ProjectCard({ project, index }: { project: PortfolioProject; index: num
     >
       {/* Moldura de navegador */}
       <div className="relative mb-16 sm:mb-[4.5rem]">
-        <div className="overflow-hidden rounded-card border border-line bg-surface transition-[transform,border-color,box-shadow] duration-500 ease-out-quart group-hover:-translate-y-1 group-hover:border-accent-soft/40 group-hover:shadow-[0_24px_60px_-28px_rgb(46_98_245/0.55)]">
+        <div className="overflow-hidden rounded-card border border-line bg-surface transition-[transform,border-color,box-shadow] duration-500 ease-out-quart group-hover:-translate-y-1 group-hover:border-line-strong group-hover:shadow-[0_28px_60px_-30px_rgb(26_52_23/0.5)]">
           <div className="flex h-10 items-center gap-3 border-b border-line px-4">
             <span aria-hidden className="flex gap-1.5">
-              <span className="size-2.5 rounded-full bg-white/15" />
-              <span className="size-2.5 rounded-full bg-white/15" />
-              <span className="size-2.5 rounded-full bg-white/15" />
+              <span className="size-2.5 rounded-full bg-fg/15" />
+              <span className="size-2.5 rounded-full bg-fg/15" />
+              <span className="size-2.5 rounded-full bg-fg/15" />
             </span>
-            <span className="min-w-0 flex-1 truncate rounded-full bg-white/[0.04] px-3 py-1 text-center font-mono text-[0.6875rem] text-subtle">
+            <span className="min-w-0 flex-1 truncate rounded-full bg-surface-2 px-3 py-1 text-center font-mono text-[0.6875rem] text-subtle">
               {displayUrl(project.url)}
             </span>
           </div>
@@ -95,7 +95,7 @@ function ProjectCard({ project, index }: { project: PortfolioProject; index: num
         {capture && (
           <div
             aria-hidden
-            className="absolute right-4 -bottom-10 w-[23%] max-w-[150px] min-w-[84px] rounded-[1.25rem] border border-line-strong bg-bg p-1 shadow-[0_20px_40px_-12px_rgb(0_0_0/0.8)] transition-transform duration-500 ease-out-quart group-hover:-translate-y-2 sm:right-6 sm:-bottom-12"
+            className="absolute right-4 -bottom-10 w-[23%] max-w-[150px] min-w-[84px] rounded-[1.25rem] border border-line-strong bg-bg p-1 shadow-[0_20px_40px_-14px_rgb(13_16_13/0.45)] transition-transform duration-500 ease-out-quart group-hover:-translate-y-2 sm:right-6 sm:-bottom-12"
           >
             <div
               className="relative overflow-hidden rounded-[1rem] bg-surface-2"
@@ -165,7 +165,7 @@ export function Portfolio() {
         <Reveal>
           <SectionHeading
             id="modelos-title"
-            index="03"
+            index="04"
             eyebrow={portfolioContent.eyebrow}
             title={portfolioContent.title}
             subtitle={portfolioContent.subtitle}

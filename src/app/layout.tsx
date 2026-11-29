@@ -38,7 +38,7 @@ const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${siteConfig.name} | Criação de sites profissionais`,
+    default: `${siteConfig.name} | Agência digital: lojas virtuais, sites e marcas`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -54,12 +54,12 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: "/",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | Criação de sites profissionais`,
+    title: `${siteConfig.name} | Agência digital: lojas virtuais, sites e marcas`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Criação de sites profissionais`,
+    title: `${siteConfig.name} | Agência digital: lojas virtuais, sites e marcas`,
     description: siteConfig.description,
   },
   robots: {
@@ -71,8 +71,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070A12",
-  colorScheme: "dark",
+  themeColor: "#F5F4EE",
+  colorScheme: "light",
 };
 
 export default function RootLayout({

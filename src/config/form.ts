@@ -4,10 +4,11 @@
 export const OTHER_OPTION = "Outro";
 
 export const projectTypeOptions = [
-  "Site institucional",
+  "E-commerce e loja virtual",
   "Landing page",
-  "Loja virtual",
-  "Soluções de presença digital",
+  "Site institucional ou one-page",
+  "Gestão de redes sociais",
+  "Design e desenvolvimento de marca",
   "Ainda não sei qual solução preciso",
 ] as const;
 

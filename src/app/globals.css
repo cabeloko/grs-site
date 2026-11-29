@@ -1,36 +1,47 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Design system GRS
-   Tema escuro como padrão. Uma cor de destaque (azul elétrico), ciano apenas
-   como apoio pontual, e neutros calibrados para contraste AA.
+   Design system Tchin Digital
+   Tema claro (creme quente) como padrão, com a paleta verde da marca:
+   #274323 · #1a3417 · #363f34 · #282f27 · #0d100d. Seções de destaque usam
+   a classe .theme-dark, que redefine os mesmos tokens para fundo verde.
    ========================================================================== */
 
 @theme {
+  /* Paleta oficial da marca */
+  --color-moss: #274323;
+  --color-forest: #1a3417;
+  --color-olive: #363f34;
+  --color-charcoal: #282f27;
+  --color-ink: #0d100d;
+  --color-cream: #f5f4ee;
+  --color-sage: #c9d6b8; /* tom claro derivado, para detalhes sobre o verde */
+
   /* Fundos e superfícies */
-  --color-bg: #070a12;
-  --color-surface: #0b101b;
-  --color-surface-2: #111726;
-  --color-surface-3: #171f31;
+  --color-bg: #f5f4ee;
+  --color-surface: #ffffff;
+  --color-surface-2: #eceee5;
+  --color-surface-3: #e1e6d8;
 
   /* Linhas (bordas finas, baixa opacidade) */
-  --color-line: rgb(148 163 184 / 0.12);
-  --color-line-strong: rgb(148 163 184 / 0.22);
+  --color-line: rgb(13 16 13 / 0.1);
+  --color-line-strong: rgb(13 16 13 / 0.2);
 
-  /* Texto — todos com contraste AA sobre bg e surface */
-  --color-fg: #e9edf5; /* ~16:1 */
-  --color-muted: #a1abbd; /* ~8:1 */
-  --color-subtle: #7c879b; /* ~5:1 */
+  /* Texto — contraste AA sobre bg e surface */
+  --color-fg: #0d100d; /* ~18:1 */
+  --color-muted: #4a5247; /* ~7.5:1 */
+  --color-subtle: #646c61; /* ~5:1 */
 
   /* Destaque */
-  --color-accent: #2e62f5; /* fundo de botão (texto branco ~5:1) */
-  --color-accent-hover: #2759ec; /* hover mais escuro: texto branco ~5,6:1 */
-  --color-accent-soft: #6b95ff; /* texto/ícone de destaque (~6:1) */
-  --color-cyan: #38d9f0; /* apoio: hover e detalhes luminosos */
+  --color-accent: #274323; /* fundo de botão (texto branco ~11:1) */
+  --color-accent-hover: #1a3417;
+  --color-accent-soft: #2f5a29; /* texto/ícone de destaque (~7:1) */
+  --color-glow: #4d7a43; /* apoio: detalhes e estados de hover */
+  --color-on-accent: #ffffff;
 
   /* Estados */
-  --color-danger: #ff7a7a;
-  --color-success: #4ade80;
+  --color-danger: #b42318;
+  --color-success: #2f7d32;
 
   /* Tipografia (variáveis definidas pelo next/font no layout) */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -40,15 +51,18 @@
     monospace;
 
   /* Escala de títulos fluida */
+  --text-mega: clamp(2.75rem, 1.4rem + 5.6vw, 6.25rem);
+  --text-mega--line-height: 0.98;
+  --text-mega--letter-spacing: -0.045em;
   --text-display: clamp(2.375rem, 1.55rem + 3vw, 4rem);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.035em;
-  --text-h2: clamp(1.875rem, 1.45rem + 1.9vw, 3rem);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.025em;
+  --text-h2: clamp(1.875rem, 1.35rem + 2.2vw, 3.25rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.03em;
 
   /* Raios */
-  --radius-card: 1.25rem;
+  --radius-card: 1.5rem;
 
   /* Altura do header (usada na compensação das âncoras) */
   --spacing-header: 4.5rem;
@@ -56,12 +70,37 @@
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
+/* Seções em verde da marca: mesmos tokens, valores invertidos */
+.theme-dark {
+  --color-bg: #1a3417;
+  --color-surface: #22401e;
+  --color-surface-2: #274323;
+  --color-surface-3: #2f4f2a;
+  --color-line: rgb(245 244 238 / 0.14);
+  --color-line-strong: rgb(245 244 238 / 0.26);
+  --color-fg: #f5f4ee;
+  --color-muted: #cfd6c6;
+  --color-subtle: #a9b5a0;
+  --color-accent: #f5f4ee;
+  --color-accent-hover: #ffffff;
+  --color-accent-soft: #c9d6b8;
+  --color-glow: #c9d6b8;
+  --color-on-accent: #1a3417;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+.theme-ink {
+  --color-bg: #0d100d;
+  --color-surface: #161b15;
+  --color-surface-2: #1d231c;
+}
+
 /* --------------------------------------------------------------------------
    Base
    -------------------------------------------------------------------------- */
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     background-color: var(--color-bg);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
@@ -89,13 +128,13 @@
   }
 
   ::selection {
-    background-color: rgb(46 98 245 / 0.45);
-    color: #fff;
+    background-color: #274323;
+    color: #f5f4ee;
   }
 
   /* Foco visível consistente em todos os elementos interativos */
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid var(--color-glow);
     outline-offset: 3px;
     border-radius: 0.375rem;
   }
@@ -120,8 +159,8 @@
 /* Grade técnica fina (blueprint) usada como textura de fundo */
 @utility bg-blueprint {
   background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -239,6 +278,34 @@
   opacity: 0;
 }
 
+/* Faixa de serviços rolando (marquee) */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Traços da logo sendo desenhados no Hero */
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 0.9s var(--ease-out-quart) forwards;
+}
+
 /* Desliga animações e transições para quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   .wa-aura {
@@ -246,6 +313,13 @@
   }
   .trace-pulse {
     display: none;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+  .draw-line {
+    animation: none !important;
+    stroke-dashoffset: 0;
   }
   .hero-in,
   .hero-in-rise {

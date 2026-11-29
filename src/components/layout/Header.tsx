@@ -108,7 +108,7 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300",
         scrolled || open
-          ? "border-line bg-bg/75 backdrop-blur-xl backdrop-saturate-150"
+          ? "border-line bg-bg/80 backdrop-blur-xl backdrop-saturate-150"
           : "border-transparent bg-transparent",
       )}
     >
@@ -116,7 +116,7 @@ export function Header() {
         <a
           href={isHome ? "#inicio" : "/"}
           className="-mx-1 flex min-h-11 items-center rounded-lg px-1"
-          aria-label="GRS – Soluções Tecnológicas, ir para o início"
+          aria-label="Tchin Digital, ir para o início"
           onClick={() => open && close(false)}
         >
           <Logo />
@@ -142,7 +142,7 @@ export function Header() {
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-cyan shadow-[0_0_8px_var(--color-cyan)] transition-[opacity,transform] duration-300",
+                        "absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-moss transition-[opacity,transform] duration-300",
                         isActive ? "scale-100 opacity-100" : "scale-0 opacity-0",
                       )}
                     />
@@ -161,7 +161,7 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong text-fg transition-colors hover:border-cyan/50 xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong text-fg transition-colors hover:border-fg xl:hidden"
             aria-expanded={open}
             aria-controls={panelId}
             aria-label={open ? "Fechar menu" : "Abrir menu"}

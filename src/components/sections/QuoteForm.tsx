@@ -33,9 +33,9 @@ import {
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const controlBase =
-  "w-full rounded-xl border bg-bg/60 px-4 text-[0.9375rem] text-fg placeholder:text-subtle " +
+  "w-full rounded-xl border bg-bg/50 px-4 text-[0.9375rem] text-fg placeholder:text-subtle " +
   "transition-[border-color,background-color,box-shadow] duration-200 " +
-  "hover:border-white/25 focus:border-accent-soft focus:bg-bg focus:shadow-[0_0_0_4px_rgb(107_149_255/0.15)] focus-visible:outline-none";
+  "hover:border-fg/40 focus:border-accent-soft focus:bg-surface focus:shadow-[0_0_0_4px_rgb(39_67_35/0.14)] focus-visible:outline-none";
 
 function controlClasses(invalid: boolean, extra?: string) {
   return cn(

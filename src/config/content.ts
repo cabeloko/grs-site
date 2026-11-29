@@ -4,86 +4,108 @@
  */
 
 export const heroContent = {
-  eyebrow: "Desenvolvimento web sob medida",
-  title: "Sua presença digital começa com uma solução inteligente.",
+  eyebrow: "Agência digital",
+  title: "Sua marca, novos mercados, infinitas possibilidades.",
   subtitle:
-    "Desenvolvemos sites profissionais, modernos e personalizados para fortalecer sua marca, destacar seu negócio e transformar visitantes em oportunidades.",
+    "Criamos lojas virtuais, sites, landing pages e identidades de marca, e cuidamos das suas redes sociais. Tecnologia, design e estratégia para o seu negócio vender mais no digital.",
   support: "Atendimento para todo o Brasil.",
   primaryCta: "Solicitar orçamento",
-  secondaryCta: "Ver modelos de site",
+  secondaryCta: "Conheça os serviços",
 };
 
-export type ServiceIcon =
-  | "monitor"
-  | "target"
-  | "message"
-  | "map-pin"
-  | "search"
-  | "chart"
-  | "globe";
+/** Itens da faixa animada abaixo do Hero. */
+export const marqueeItems = [
+  "E-commerce",
+  "Loja virtual",
+  "Landing page",
+  "Site institucional",
+  "One-page",
+  "Redes sociais",
+  "Branding",
+  "Marketplaces",
+];
+
+export type ServiceIcon = "store" | "target" | "monitor" | "megaphone" | "pen-tool";
 
 export type Service = {
   title: string;
   description: string;
   icon: ServiceIcon;
-  /** Serviços principais recebem mais destaque visual. */
-  featured?: boolean;
+  /** Âncora opcional para saber mais (ex.: seção da loja virtual). */
+  href?: string;
 };
 
 export const solutionsContent = {
-  eyebrow: "Soluções digitais",
-  title: "O que a GRS desenvolve para o seu negócio",
+  eyebrow: "Serviços",
+  title: "O que a Tchin Digital faz pelo seu negócio",
   subtitle:
-    "Do site completo aos ajustes que ajudam sua empresa a ser encontrada e contatada.",
+    "Da loja virtual à identidade da marca: soluções digitais pensadas para valorizar o seu negócio e gerar resultados.",
   scopeNote:
     "O escopo de cada projeto é definido no orçamento, de acordo com as necessidades do seu negócio.",
-  complementsLabel: "Complementos",
+  moreLabel: "Saiba mais",
   services: [
     {
-      title: "Criação de sites profissionais",
+      title: "E-commerce e Loja Virtual",
       description:
-        "Sites institucionais responsivos e personalizados para empresas e profissionais.",
-      icon: "monitor",
-      featured: true,
+        "Lojas virtuais modernas, seguras e estratégicas, com meios de pagamento, frete e integração com marketplaces.",
+      icon: "store",
+      href: "#loja-virtual",
     },
     {
-      title: "Landing pages",
+      title: "Landing Page",
       description:
-        "Páginas estratégicas para apresentar ofertas, serviços e gerar contatos.",
+        "Páginas focadas em conversão para apresentar ofertas, lançar produtos e gerar contatos.",
       icon: "target",
-      featured: true,
     },
     {
-      title: "Integração com WhatsApp e redes sociais",
+      title: "Site Institucional e One-Page",
       description:
-        "Facilita a comunicação e o contato com potenciais clientes.",
-      icon: "message",
+        "Sites responsivos e personalizados que apresentam sua empresa com credibilidade, em várias páginas ou em uma só.",
+      icon: "monitor",
     },
     {
-      title: "Perfil da Empresa no Google",
+      title: "Gestão de Redes Sociais",
       description:
-        "Configuração e organização inicial da presença comercial no Google.",
-      icon: "map-pin",
+        "Planejamento, criação de conteúdo e acompanhamento das suas redes para fortalecer a presença da marca.",
+      icon: "megaphone",
     },
     {
-      title: "SEO e Google Search Console",
+      title: "Design e Desenvolvimento de Marca",
       description:
-        "Otimização técnica inicial para mecanismos de busca e preparação para acompanhamento de indexação.",
-      icon: "search",
-    },
-    {
-      title: "Google Analytics",
-      description:
-        "Configuração de acompanhamento de acessos e comportamento dos visitantes, respeitando os requisitos de privacidade aplicáveis.",
-      icon: "chart",
-    },
-    {
-      title: "Domínio e publicação",
-      description:
-        "Configuração de domínio próprio, hospedagem e publicação do site, conforme o escopo contratado.",
-      icon: "globe",
+        "Logotipo, paleta de cores e identidade visual que traduzem a essência do seu negócio.",
+      icon: "pen-tool",
     },
   ] satisfies Service[],
+};
+
+/** Seção "Como funcionamos": e-commerce e loja virtual. */
+export const ecommerceContent = {
+  eyebrow: "Como funcionamos",
+  title: "Transformamos sua loja em um negócio sem fronteiras.",
+  paragraphs: [
+    "Desenvolvemos lojas virtuais modernas, intuitivas e estratégicas, projetadas para proporcionar uma excelente experiência de compra e potencializar suas vendas no ambiente digital.",
+    "Na Tchin Digital, unimos tecnologia, design e estratégia comercial para criar e-commerces personalizados, responsivos e preparados para acompanhar o crescimento do seu negócio.",
+    "Além do desenvolvimento da sua loja virtual, trabalhamos com a integração aos principais marketplaces do mercado, como Mercado Livre, Shopee e TikTok Shop, conforme as necessidades da sua operação, ampliando seus canais de venda e as possibilidades de alcançar novos consumidores.",
+    "Nosso compromisso vai além da criação de um site: entregamos soluções digitais que valorizam sua marca, facilitam sua operação e transformam oportunidades em vendas.",
+  ],
+  marketplacesLabel: "Integração com marketplaces",
+  marketplaces: ["Mercado Livre", "Shopee", "TikTok Shop"],
+  solutionsTitle: "Nossas soluções",
+  solutions: [
+    "Desenvolvimento personalizado de lojas virtuais",
+    "Integração com marketplaces",
+    "Design profissional e responsivo",
+    "Integração com meios de pagamento e frete",
+    "Otimização para mecanismos de busca (SEO)",
+    "Estrutura estratégica voltada à conversão",
+    "Experiência de compra intuitiva e segura",
+  ],
+  closingTitle: "Sua marca, novos mercados, infinitas possibilidades.",
+  closingText:
+    "Dê o próximo passo na transformação digital do seu negócio com a Tchin Digital.",
+  cta: "Quero criar minha loja virtual",
+  whatsappMessage:
+    "Olá! Vim pelo site da Tchin Digital e quero criar minha loja virtual.",
 };
 
 export type DifferentialIcon =
@@ -111,7 +133,7 @@ export const differentialsContent = {
   eyebrow: "Diferenciais",
   title: "Atenção aos detalhes em cada etapa",
   subtitle:
-    "Cada projeto é construído para representar bem o seu negócio e facilitar o contato com quem procura por você.",
+    "Cada projeto é construído para representar bem a sua marca e facilitar a vida de quem compra de você.",
   items: [
     {
       title: "Experiência adaptada ao celular",
@@ -157,7 +179,7 @@ export const differentialsContent = {
     {
       title: "Integração com canais de contato",
       icon: "plug",
-      description: "WhatsApp, e-mail e redes sociais a um clique.",
+      description: "WhatsApp, Instagram e e-mail a um clique.",
       size: "sm",
     },
     {
@@ -240,9 +262,9 @@ export const faqContent = {
   title: "Perguntas frequentes",
   items: [
     {
-      question: "Quanto custa desenvolver um site?",
+      question: "Quanto custa desenvolver um site ou uma loja virtual?",
       answer:
-        "O valor depende do tipo de site, da quantidade de páginas, das funcionalidades e dos serviços complementares escolhidos. Por isso, cada orçamento é feito sob medida, depois de entendermos as necessidades do seu negócio. Preencha o formulário e enviaremos uma proposta personalizada.",
+        "O valor depende do tipo de projeto, da quantidade de páginas, das funcionalidades e dos serviços complementares escolhidos. Por isso, cada orçamento é feito sob medida, depois de entendermos as necessidades do seu negócio. Preencha o formulário e enviaremos uma proposta personalizada.",
     },
     {
       question: "Quanto tempo leva para criar meu site?",
@@ -273,6 +295,16 @@ export const faqContent = {
       question: "Posso solicitar alterações ou novas funcionalidades posteriormente?",
       answer:
         "Sim. Depois da publicação, ajustes e novas funcionalidades podem ser solicitados e serão avaliados e orçados de acordo com cada necessidade.",
+    },
+    {
+      question: "Minha loja virtual pode vender também nos marketplaces?",
+      answer:
+        "Sim. Trabalhamos com a integração aos principais marketplaces, como Mercado Livre, Shopee e TikTok Shop, conforme as necessidades da sua operação. As integrações são definidas no orçamento.",
+    },
+    {
+      question: "Vocês também cuidam das redes sociais e da identidade visual?",
+      answer:
+        "Sim. Além de sites e lojas virtuais, oferecemos gestão de redes sociais e design e desenvolvimento de marca, que podem ser contratados separadamente ou junto com o seu projeto.",
     },
     {
       question: "Vocês atendem a minha cidade?",
