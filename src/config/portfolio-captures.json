@@ -97,5 +97,38 @@
       "width": 780,
       "height": 4800
     }
+  },
+  "hamburgueria": {
+    "capturedAt": "2026-12-01",
+    "desktop": {
+      "width": 1440,
+      "height": 2400
+    },
+    "mobile": {
+      "width": 780,
+      "height": 4800
+    }
+  },
+  "fisioterapia": {
+    "capturedAt": "2026-12-01",
+    "desktop": {
+      "width": 1440,
+      "height": 2400
+    },
+    "mobile": {
+      "width": 780,
+      "height": 4800
+    }
+  },
+  "personal-trainer": {
+    "capturedAt": "2026-12-01",
+    "desktop": {
+      "width": 1440,
+      "height": 2400
+    },
+    "mobile": {
+      "width": 780,
+      "height": 4800
+    }
   }
 }

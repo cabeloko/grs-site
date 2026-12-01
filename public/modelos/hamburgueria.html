@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  GUIA RÁPIDO DE EDIÇÃO — Template "Brasa Burger Co."
+=====================================================================
+  Tudo fica neste único arquivo. Abra no VS Code (ou Bloco de Notas)
+  e use Ctrl+F para achar as palavras em MAIÚSCULAS abaixo.
+
+  1) CORES ........ procure ":root" (logo no início do <style>).
+                    Troque os códigos (#f4b41a etc.). Cada linha tem
+                    um comentário dizendo onde a cor aparece.
+  2) FONTES ....... também no ":root" (--fonte-titulo, --fonte-texto).
+                    Se trocar a fonte, troque também o link do Google
+                    Fonts dentro do <head>.
+  3) WHATSAPP ..... procure "const CONFIG" (no final do arquivo).
+                    Troque o número UMA vez só: todos os botões do
+                    site se atualizam sozinhos. Formato: 55 + DDD +
+                    número, só números. Ex.: '5511987654321'.
+                    Para mudar a mensagem de um botão específico,
+                    edite o atributo data-msg="..." dele.
+                    No CONFIG também fica o link do iFood (campo "ifood").
+  4) CARDÁPIO ..... procure "const CARDAPIO" (logo abaixo do CONFIG).
+                    Cada item é uma linha { ... } com nome, categoria,
+                    descrição, preço e foto. Para adicionar um item,
+                    copie uma linha inteira e mude os valores.
+                    Categorias válidas: 'burgers', 'combos',
+                    'acompanhamentos', 'bebidas'.
+                    Preço com PONTO: 34.90 (e não 34,90).
+                    Sem foto? Deixe foto: '' que aparece um desenho.
+                    O "Monte seu combo" usa esse mesmo cardápio.
+  5) TEXTOS ....... edite direto no HTML. Cada parte do site começa
+                    com um comentário "===== SEÇÃO: NOME =====".
+                    Taxas de entrega por bairro: seção DELIVERY.
+  6) FOTOS ........ procure "TROQUE:" (fotos fixas do site) e o campo
+                    foto: dentro do CARDAPIO. Pode usar um arquivo da
+                    mesma pasta, ex.: 'burger-classico.jpg'.
+  7) ENDEREÇO/MAPA  no CONFIG (campo "endereco"). O mapa se ajusta
+                    sozinho. Troque também o endereço escrito na seção
+                    LOCALIZAÇÃO e no bloco "application/ld+json" (SEO).
+  8) REDES SOCIAIS  no CONFIG (campo "instagram", só o nome sem o @).
+  9) SEO .......... <title>, meta description e og: no <head>.
+=====================================================================
+-->
+<html lang="pt-BR">
+<head>
+<!-- grs:modelo:head -->
+<meta name="robots" content="noindex, nofollow">
+<!-- /grs:modelo:head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa Burger Co. | Hambúrguer artesanal na brasa em Belo Horizonte</title>
+<meta name="description" content="Hambúrguer artesanal de verdade: blend 160g na brasa, pão brioche e molhos da casa. Peça pelo WhatsApp ou iFood. Delivery em BH todos os dias a partir das 18h.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brasa Burger Co. — Hambúrguer artesanal na brasa">
+<meta property="og:description" content="Blend 160g, pão brioche e molho da casa. Peça pelo WhatsApp ou iFood.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- SEO: dados estruturados para o Google. Troque nome, endereço, telefone e horários. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FastFoodRestaurant",
+  "name": "Brasa Burger Co.",
+  "image": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=1200&q=80",
+  "telephone": "+55-12-98706-3836",
+  "servesCuisine": ["Hambúrguer artesanal", "Lanches"],
+  "priceRange": "R$ 8 - R$ 60",
+  "acceptsReservations": false,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Pium-í, 870",
+    "addressLocality": "Belo Horizonte",
+    "addressRegion": "MG",
+    "postalCode": "30310-080",
+    "addressCountry": "BR"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Sunday"], "opens": "18:00", "closes": "23:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "18:00", "closes": "00:30" }
+  ],
+  "sameAs": ["https://instagram.com/brasaburgerco"]
+}
+</script>
+
+<style>
+/* ================= CORES E FONTES (troque aqui) ================= */
+:root {
+  --cor-primaria: #f4b41a;       /* amarelo mostarda: hero, botões, destaques */
+  --cor-secundaria: #d7261e;     /* vermelho ketchup: preços, stickers, botão "Pedir" */
+  --cor-brasa: #ff6a1a;          /* laranja brasa: detalhes e hover */
+  --cor-fundo: #15110e;          /* quase preto: fundo principal */
+  --cor-superficie: #221c17;     /* marrom bem escuro: cartões */
+  --cor-kraft: #d9b98c;          /* papel kraft: seção sobre e delivery */
+  --cor-texto: #f5ecdd;          /* texto sobre fundo escuro */
+  --cor-texto-escuro: #1a1410;   /* texto sobre fundos claros (mostarda, kraft) */
+  --cor-texto-suave: #bcae98;    /* textos de apoio */
+  --cor-whatsapp: #25d366;       /* botão flutuante do WhatsApp */
+
+  --fonte-titulo: 'Bowlby One', Impact, sans-serif;  /* títulos gordos e divertidos */
+  --fonte-texto: 'Archivo', Arial, sans-serif;       /* texto corrido */
+
+  --largura-max: 1220px;         /* largura máxima do conteúdo */
+  --raio: 18px;                  /* arredondamento dos cartões */
+  --sombra-dura: 5px 5px 0 var(--cor-texto-escuro); /* sombra "adesivo" */
+}
+
+/* ================= BASE ================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--cor-fundo); color: var(--cor-texto); font-family: var(--fonte-texto); font-size: 1.04rem; line-height: 1.6; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 400; line-height: .95; margin: 0 0 .45em; text-transform: uppercase; }
+h2 { font-size: clamp(2.3rem, 6.5vw, 4.6rem); }
+h3 { font-size: 1.35rem; line-height: 1.05; }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 3px solid var(--cor-brasa); outline-offset: 3px; }
+.container { width: min(100% - 2.5rem, var(--largura-max)); margin-inline: auto; }
+.secao { padding: clamp(4.5rem, 10vw, 7.5rem) 0; }
+.pular { position: absolute; left: -999px; top: 0; background: var(--cor-primaria); color: var(--cor-texto-escuro); padding: .7rem 1rem; z-index: 100; }
+.pular:focus { left: 1rem; }
+.sticker { display: inline-block; font-family: var(--fonte-titulo); text-transform: uppercase; font-size: .95rem; padding: .35rem .9rem; border: 3px solid var(--cor-texto-escuro); border-radius: 999px; background: var(--cor-secundaria); color: #fff; box-shadow: 3px 3px 0 var(--cor-texto-escuro); transform: rotate(-4deg); margin-bottom: 1.2rem; }
+.sticker.amarelo { background: var(--cor-primaria); color: var(--cor-texto-escuro); transform: rotate(3deg); }
+.destaque { color: var(--cor-primaria); }
+.subtitulo { font-size: 1.12rem; color: var(--cor-texto-suave); max-width: 54ch; }
+
+/* Botões */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font-family: var(--fonte-titulo); text-transform: uppercase; font-size: 1rem; letter-spacing: .02em; padding: .95rem 1.5rem; border: 3px solid var(--cor-texto-escuro); border-radius: 999px; text-decoration: none; cursor: pointer; box-shadow: var(--sombra-dura); transition: transform .15s, box-shadow .15s, background .2s; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--cor-texto-escuro); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--cor-texto-escuro); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-vermelho { background: var(--cor-secundaria); color: #fff; }
+.btn-amarelo { background: var(--cor-primaria); color: var(--cor-texto-escuro); }
+.btn-claro { background: var(--cor-texto); color: var(--cor-texto-escuro); }
+
+/* ================= HEADER ================= */
+.header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, box-shadow .3s; }
+.header.rolou { background: var(--cor-fundo); box-shadow: 0 4px 0 var(--cor-secundaria); }
+.header .container { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 1rem; }
+.logo { font-family: var(--fonte-titulo); font-size: 1.35rem; text-decoration: none; text-transform: uppercase; line-height: .9; color: var(--cor-texto-escuro); background: var(--cor-texto); padding: .45rem .8rem .5rem; border: 3px solid var(--cor-texto-escuro); border-radius: 12px; transform: rotate(-3deg); box-shadow: 3px 3px 0 var(--cor-secundaria); }
+.logo small { display: block; font-size: .55em; color: var(--cor-secundaria); letter-spacing: .12em; }
+.menu { display: flex; align-items: center; gap: 1.6rem; }
+.menu a { text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: .88rem; letter-spacing: .04em; color: var(--cor-texto-escuro); }
+.header.rolou .menu a:not(.btn) { color: var(--cor-texto); }
+.menu a:not(.btn):hover { color: var(--cor-secundaria) !important; }
+.menu .btn { padding: .65rem 1.1rem; font-size: .9rem; color: #fff; }
+.menu-btn { display: none; width: 48px; height: 48px; border: 3px solid var(--cor-texto-escuro); border-radius: 12px; background: var(--cor-texto); cursor: pointer; position: relative; box-shadow: 3px 3px 0 var(--cor-texto-escuro); }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { position: absolute; left: 9px; width: 24px; height: 3px; background: var(--cor-texto-escuro); border-radius: 2px; content: ""; transition: transform .3s; }
+.menu-btn span { top: 20px; }
+.menu-btn span::before { left: 0; top: -7px; }
+.menu-btn span::after { left: 0; top: 7px; }
+.menu-btn[aria-expanded="true"] span { background: transparent; }
+.menu-btn[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
+
+/* ================= HERO ================= */
+.hero { background: var(--cor-primaria); color: var(--cor-texto-escuro); padding: 120px 0 4.5rem; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,0,0,.09) 1.5px, transparent 1.6px) 0 0 / 22px 22px; }
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 2rem; align-items: center; }
+.hero h1 { font-size: clamp(3rem, 8vw, 6.6rem); line-height: .86; letter-spacing: -.01em; margin-bottom: 1.4rem; }
+.hero h1 .linha-vermelha { color: var(--cor-secundaria); display: block; -webkit-text-stroke: 0; }
+.hero h1 .contorno { color: transparent; -webkit-text-stroke: 3px var(--cor-texto-escuro); display: block; }
+.hero .subtitulo { color: #3d2f1c; font-size: 1.2rem; margin-bottom: 2rem; font-weight: 600; }
+.hero-acoes { display: flex; flex-wrap: wrap; gap: 1rem; }
+.hero-foto { position: relative; justify-self: center; width: min(100%, 470px); }
+.hero-foto .prato { width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 6px solid var(--cor-texto-escuro); box-shadow: 12px 12px 0 var(--cor-secundaria); }
+.adesivo { position: absolute; font-family: var(--fonte-titulo); text-transform: uppercase; text-align: center; line-height: 1; border: 3px solid var(--cor-texto-escuro); box-shadow: 4px 4px 0 var(--cor-texto-escuro); }
+.adesivo-1 { top: -4%; right: -2%; width: 120px; height: 120px; border-radius: 50%; background: var(--cor-secundaria); color: #fff; display: grid; place-items: center; font-size: 1.05rem; transform: rotate(12deg); padding: .8rem; }
+.adesivo-1 strong { font-size: 2rem; display: block; }
+.adesivo-2 { bottom: 6%; left: -6%; background: var(--cor-texto); color: var(--cor-texto-escuro); padding: .6rem 1rem; border-radius: 10px; transform: rotate(-8deg); font-size: .95rem; }
+.adesivo-3 { bottom: -3%; right: 8%; background: var(--cor-brasa); color: var(--cor-texto-escuro); padding: .5rem .9rem; border-radius: 999px; transform: rotate(5deg); font-size: .85rem; }
+
+/* ================= MARQUEE ================= */
+.marquee-area { overflow-x: clip; margin-top: -1.2rem; position: relative; z-index: 2; }
+.marquee { background: var(--cor-secundaria); color: #fff; border-block: 4px solid var(--cor-texto-escuro); overflow: hidden; transform: rotate(-1.5deg); margin: 0 -2%; }
+.marquee-trilho { display: flex; width: max-content; animation: rolar 28s linear infinite; }
+.marquee span { font-family: var(--fonte-titulo); text-transform: uppercase; font-size: clamp(1.2rem, 3vw, 1.9rem); white-space: nowrap; padding: .8rem 0; }
+.marquee span::after { content: "✹"; color: var(--cor-primaria); margin: 0 1.4rem; }
+@keyframes rolar { to { transform: translateX(-50%); } }
+
+/* ================= SOBRE ================= */
+.sobre { background: var(--cor-kraft); color: var(--cor-texto-escuro); }
+.sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.sobre .subtitulo { color: #4a3a26; }
+.sobre-foto { position: relative; }
+.sobre-foto img { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: var(--raio); border: 4px solid var(--cor-texto-escuro); transform: rotate(2deg); box-shadow: 10px 10px 0 var(--cor-texto-escuro); }
+.fita { position: absolute; top: -14px; left: 30%; width: 120px; height: 34px; background: rgba(244,180,26,.85); transform: rotate(-6deg); border: 2px dashed rgba(0,0,0,.25); }
+.passos-brasa { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: .9rem; }
+.passos-brasa li { display: flex; gap: 1rem; align-items: flex-start; background: rgba(255,255,255,.35); border: 2px solid var(--cor-texto-escuro); border-radius: 14px; padding: .9rem 1rem; }
+.passos-brasa b { font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.5rem; color: var(--cor-secundaria); line-height: 1; min-width: 2rem; }
+
+/* ================= CARDÁPIO ================= */
+.cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2.2rem; }
+.cab h2 { margin: 0; }
+.filtros { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+.filtro { font-family: var(--fonte-titulo); text-transform: uppercase; font-size: .9rem; padding: .6rem 1.1rem; border-radius: 999px; border: 3px solid var(--cor-texto); background: transparent; color: var(--cor-texto); cursor: pointer; transition: background .2s, color .2s; }
+.filtro:hover { border-color: var(--cor-primaria); color: var(--cor-primaria); }
+.filtro[aria-pressed="true"] { background: var(--cor-primaria); border-color: var(--cor-primaria); color: var(--cor-texto-escuro); }
+.cardapio { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.4rem; }
+.item { background: var(--cor-superficie); border-radius: var(--raio); overflow: hidden; display: flex; flex-direction: column; border: 2px solid #3a2f26; transition: transform .25s, border-color .25s; animation: surgir .4s ease both; }
+.item:hover { transform: rotate(-1deg) translateY(-4px); border-color: var(--cor-primaria); }
+@keyframes surgir { from { opacity: 0; transform: translateY(14px); } }
+.item-foto { position: relative; aspect-ratio: 4/3; background: #000; }
+.item-foto img { width: 100%; height: 100%; object-fit: cover; }
+.item-arte { width: 100%; height: 100%; display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, var(--cor-brasa), var(--cor-secundaria) 70%); }
+.item-arte svg { width: 38%; height: auto; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.item-selo { position: absolute; top: .8rem; left: .8rem; font-family: var(--fonte-titulo); text-transform: uppercase; font-size: .78rem; background: var(--cor-primaria); color: var(--cor-texto-escuro); border: 2px solid var(--cor-texto-escuro); padding: .2rem .6rem; border-radius: 999px; transform: rotate(-5deg); }
+.item-corpo { padding: 1.2rem 1.2rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+.item-corpo h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+.item-corpo p { font-size: .93rem; color: var(--cor-texto-suave); flex: 1; }
+.item-rodape { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.preco { font-family: var(--fonte-titulo); font-size: 1.45rem; color: var(--cor-primaria); }
+.btn-pedir { font-family: var(--fonte-titulo); text-transform: uppercase; font-size: .9rem; background: var(--cor-secundaria); color: #fff; text-decoration: none; padding: .55rem 1.1rem; border-radius: 999px; border: 2px solid var(--cor-texto-escuro); box-shadow: 3px 3px 0 #000; transition: background .2s; }
+.btn-pedir:hover { background: var(--cor-brasa); color: var(--cor-texto-escuro); }
+.nota-cardapio { margin-top: 1.6rem; font-size: .9rem; color: var(--cor-texto-suave); }
+
+/* ================= MONTE SEU COMBO ================= */
+.combo { background: var(--cor-secundaria); color: #fff; position: relative; overflow: hidden; }
+.combo::after { content: "COMBO"; position: absolute; right: -2rem; bottom: -3rem; font-family: var(--fonte-titulo); font-size: clamp(8rem, 22vw, 18rem); color: rgba(0,0,0,.12); line-height: 1; pointer-events: none; }
+.combo-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.combo .subtitulo { color: #ffe3dc; }
+.combo-foto { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 5px solid var(--cor-texto-escuro); margin-top: 1.5rem; max-width: 360px; }
+.montador { background: var(--cor-texto); color: var(--cor-texto-escuro); border: 4px solid var(--cor-texto-escuro); border-radius: 24px; padding: clamp(1.3rem, 3vw, 2.2rem); box-shadow: 10px 10px 0 var(--cor-texto-escuro); }
+.etapa { border: 0; padding: 0; margin: 0 0 1.4rem; }
+.etapa legend { font-family: var(--fonte-titulo); text-transform: uppercase; font-size: 1.05rem; margin-bottom: .7rem; display: flex; gap: .6rem; align-items: center; }
+.etapa legend b { font-weight: 400; background: var(--cor-secundaria); color: #fff; width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; font-size: .9rem; }
+.opcoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opcao { position: relative; }
+.opcao input { position: absolute; opacity: 0; inset: 0; }
+.opcao span { display: block; padding: .55rem .9rem; border: 2px solid var(--cor-texto-escuro); border-radius: 12px; font-weight: 600; font-size: .92rem; cursor: pointer; background: #fff; transition: background .2s; }
+.opcao span small { display: block; font-weight: 400; font-size: .78rem; color: #6a5a45; }
+.opcao input:checked + span { background: var(--cor-primaria); box-shadow: 3px 3px 0 var(--cor-texto-escuro); }
+.opcao input:focus-visible + span { outline: 3px solid var(--cor-brasa); outline-offset: 2px; }
+.combo-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; border-top: 3px dashed var(--cor-texto-escuro); padding-top: 1.2rem; }
+.combo-total .valor { font-family: var(--fonte-titulo); font-size: 2.2rem; line-height: 1; }
+.combo-total .valor small { display: block; font-family: var(--fonte-texto); font-size: .82rem; font-weight: 600; color: var(--cor-secundaria); margin-top: .3rem; }
+
+/* ================= DIFERENCIAIS ================= */
+.difs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.dif { border: 3px solid var(--cor-texto); border-radius: var(--raio); padding: 1.6rem 1.4rem; position: relative; }
+.dif:nth-child(even) { transform: rotate(1.5deg); }
+.dif:nth-child(odd) { transform: rotate(-1.2deg); }
+.dif .big { font-family: var(--fonte-titulo); font-size: 2.6rem; color: var(--cor-brasa); line-height: 1; display: block; margin-bottom: .6rem; }
+.dif p { color: var(--cor-texto-suave); margin: 0; font-size: .95rem; }
+
+/* ================= DEPOIMENTOS ================= */
+.depos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; align-items: start; }
+.depo { margin: 0; background: var(--cor-texto); color: var(--cor-texto-escuro); border-radius: 20px 20px 20px 4px; padding: 1.6rem; border: 3px solid var(--cor-texto-escuro); box-shadow: 6px 6px 0 var(--cor-primaria); }
+.depo:nth-child(2) { margin-top: 2.5rem; box-shadow: 6px 6px 0 var(--cor-secundaria); }
+.depo:nth-child(3) { box-shadow: 6px 6px 0 var(--cor-brasa); }
+.estrelas { color: var(--cor-secundaria); font-size: 1.1rem; letter-spacing: .1em; }
+.depo blockquote { margin: .6rem 0 1rem; font-size: 1.02rem; }
+.depo figcaption { font-weight: 800; }
+.depo figcaption span { display: block; font-weight: 400; font-size: .85rem; color: #6a5a45; }
+
+/* ================= DELIVERY ================= */
+.delivery { background: var(--cor-kraft); color: var(--cor-texto-escuro); }
+.delivery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+.delivery .subtitulo { color: #4a3a26; }
+.cartao-horario { background: var(--cor-texto-escuro); color: var(--cor-texto); border-radius: 20px; padding: 1.6rem; margin: 1.5rem 0; transform: rotate(-1.5deg); }
+.cartao-horario h3 { color: var(--cor-primaria); }
+.cartao-horario p { margin: .3rem 0; display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed #4a3f35; padding-bottom: .35rem; }
+.apps { display: flex; flex-wrap: wrap; gap: .8rem; }
+.tabela-taxas { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff8ec; border: 3px solid var(--cor-texto-escuro); border-radius: 16px; overflow: hidden; box-shadow: 8px 8px 0 var(--cor-texto-escuro); }
+.titulo-taxas { font-size: 1.3rem; margin-bottom: 1rem; }
+.tabela-taxas th, .tabela-taxas td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid #e3d3b8; }
+.tabela-taxas th { background: var(--cor-texto-escuro); color: var(--cor-primaria); font-family: var(--fonte-titulo); font-weight: 400; text-transform: uppercase; font-size: .85rem; }
+.tabela-taxas td { white-space: nowrap; }
+.tabela-taxas td:first-child { white-space: normal; }
+.tabela-taxas td:last-child, .tabela-taxas th:last-child { text-align: right; }
+.tabela-taxas tr:last-child td { border-bottom: 0; }
+.tabela-taxas .gratis { color: var(--cor-secundaria); font-weight: 800; }
+.obs-taxa { font-size: .88rem; margin-top: 1.4rem; color: #4a3a26; }
+
+/* ================= FAQ ================= */
+.faq-lista { max-width: 860px; margin: 0 auto; display: grid; gap: .9rem; }
+.faq-lista details { background: var(--cor-superficie); border: 2px solid #3a2f26; border-radius: 16px; }
+.faq-lista details[open] { border-color: var(--cor-primaria); }
+.faq-lista summary { list-style: none; cursor: pointer; padding: 1.2rem 3.5rem 1.2rem 1.3rem; font-weight: 800; font-size: 1.05rem; position: relative; }
+.faq-lista summary::-webkit-details-marker { display: none; }
+.faq-lista summary::after { content: "+"; position: absolute; right: 1rem; top: 50%; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; background: var(--cor-primaria); color: var(--cor-texto-escuro); display: grid; place-items: center; font-family: var(--fonte-titulo); transition: transform .3s; }
+.faq-lista details[open] summary::after { transform: rotate(45deg); }
+.faq-lista details p { padding: 0 1.3rem 1.2rem; margin: 0; color: var(--cor-texto-suave); }
+.centro { text-align: center; }
+.centro .subtitulo { margin-inline: auto; }
+
+/* ================= LOCALIZAÇÃO ================= */
+.local-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; align-items: stretch; }
+.local-info { background: var(--cor-superficie); border-radius: var(--raio); padding: clamp(1.5rem, 3vw, 2.5rem); }
+.local-info h3 { color: var(--cor-primaria); font-size: 1.1rem; margin-top: 1.4rem; }
+.local-info p { color: var(--cor-texto-suave); }
+.mapa { border-radius: var(--raio); overflow: hidden; border: 4px solid var(--cor-primaria); min-height: 380px; }
+.mapa iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+
+/* ================= CTA FINAL ================= */
+.cta-final { background: var(--cor-primaria); color: var(--cor-texto-escuro); text-align: center; position: relative; overflow: hidden; }
+.cta-final::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent 0 30px, rgba(0,0,0,.05) 30px 60px); }
+.cta-final .container { position: relative; }
+.cta-final h2 { font-size: clamp(2.6rem, 9vw, 6.5rem); }
+.cta-final p { font-size: 1.2rem; font-weight: 600; max-width: 46ch; margin: 0 auto 2rem; }
+.cta-final .hero-acoes { justify-content: center; }
+
+/* ================= RODAPÉ ================= */
+.rodape { background: #0c0a08; color: var(--cor-texto-suave); padding: 4rem 0 2rem; font-size: .95rem; }
+.rodape-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+.rodape .logo { display: inline-block; margin-bottom: 1.2rem; }
+.rodape h3 { color: var(--cor-primaria); font-size: 1rem; }
+.rodape ul { list-style: none; padding: 0; margin: 0; }
+.rodape li { margin-bottom: .5rem; }
+.rodape a { text-decoration: none; }
+.rodape a:hover { color: var(--cor-primaria); }
+.rodape-fim { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #2a221b; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .85rem; }
+
+/* ================= BOTÃO FLUTUANTE ================= */
+.wa-flutuante { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 60; width: 62px; height: 62px; border-radius: 50%; background: var(--cor-whatsapp); display: grid; place-items: center; border: 3px solid var(--cor-texto-escuro); box-shadow: 4px 4px 0 var(--cor-texto-escuro); transition: transform .2s; }
+.wa-flutuante:hover { transform: scale(1.08) rotate(-6deg); }
+.wa-flutuante svg { width: 32px; height: 32px; fill: #fff; }
+
+/* ================= ANIMAÇÕES DE ENTRADA ================= */
+.js .reveal { opacity: 0; transform: translateY(30px) rotate(-1deg); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.9,.3,1.3); }
+.js .reveal.visivel { opacity: 1; transform: none; }
+.js .dif.reveal.visivel:nth-child(even) { transform: rotate(1.5deg); }
+.js .dif.reveal.visivel:nth-child(odd) { transform: rotate(-1.2deg); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-trilho { animation: none; }
+  .item { animation: none; }
+  .btn, .item { transition: none; }
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 1024px) {
+  .difs { grid-template-columns: repeat(2, 1fr); }
+  .depos { grid-template-columns: 1fr 1fr; }
+  .depo:nth-child(2) { margin-top: 0; }
+}
+@media (max-width: 880px) {
+  .menu-btn { display: block; }
+  .menu { position: fixed; inset: 76px 0 auto; background: var(--cor-fundo); flex-direction: column; align-items: stretch; gap: 0; padding: 1rem 1.25rem 1.6rem; border-bottom: 4px solid var(--cor-secundaria); transform: translateY(-130%); visibility: hidden; transition: transform .35s, visibility .35s; }
+  .menu.aberto { transform: none; visibility: visible; }
+  .menu a:not(.btn) { color: var(--cor-texto); padding: .9rem 0; border-bottom: 1px solid #3a2f26; font-size: 1rem; }
+  .menu .btn { margin-top: 1rem; }
+  .hero-grid, .sobre-grid, .combo-grid, .delivery-grid, .local-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 110px; }
+  .hero-foto { width: min(88%, 400px); margin-top: 1rem; }
+  .combo-foto { display: none; }
+  .rodape-grid { grid-template-columns: 1fr 1fr; }
+  .rodape-grid > div:first-child { grid-column: span 2; }
+}
+@media (max-width: 560px) {
+  .difs, .depos { grid-template-columns: 1fr; }
+  .hero h1 .contorno { -webkit-text-stroke-width: 2px; }
+  .adesivo-1 { width: 96px; height: 96px; font-size: .85rem; right: -4%; }
+  .adesivo-1 strong { font-size: 1.5rem; }
+  .adesivo-2 { left: -3%; font-size: .8rem; }
+  .hero-acoes .btn { width: 100%; }
+  .rodape-grid { grid-template-columns: 1fr; }
+  .rodape-grid > div:first-child { grid-column: auto; }
+  .tabela-taxas th, .tabela-taxas td { padding: .65rem .7rem; font-size: .92rem; }
+  .combo-total .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===== SEÇÃO: HEADER ===== -->
+<header class="header">
+  <div class="container">
+    <a class="logo" href="#inicio" aria-label="Brasa Burger Co. — início">Brasa<small>Burger Co.</small></a>
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#combo">Combo</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#local">Onde estamos</a>
+      <a class="btn btn-vermelho" data-whatsapp href="#">Pedir agora</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<!-- ===== SEÇÃO: HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="sticker">🔥 Hoje, a partir das 18h</span>
+      <h1><span class="contorno">Smash</span>na brasa, <span class="linha-vermelha">sem frescura.</span></h1>
+      <p class="subtitulo">Blend de 160g moído todo dia, pão brioche da padaria do bairro e molho da casa que ninguém consegue copiar. Chega quentinho na sua porta.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-vermelho" data-whatsapp data-msg="Olá, Brasa! Quero fazer um pedido pelo WhatsApp 🍔" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+        <a class="btn btn-claro" href="#cardapio">Ver cardápio</a>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <!-- TROQUE: foto do burger principal (fica recortada em círculo) -->
+      <img class="prato" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=80" alt="Hambúrguer artesanal com dois discos de carne, queijo cheddar e bacon" width="900" height="900">
+      <span class="adesivo adesivo-1" aria-hidden="true"><span><strong>160g</strong>de blend</span></span>
+      <span class="adesivo adesivo-2">Feito na hora ✹</span>
+      <span class="adesivo adesivo-3">Nota 4,9 no iFood</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: MARQUEE (texto rolando) ===== -->
+<div class="marquee-area">
+<div class="marquee" aria-label="Carne na brasa, pão brioche, molho da casa, batata rústica, milkshake cremoso">
+  <div class="marquee-trilho" aria-hidden="true">
+    <span>Carne na brasa</span><span>Pão brioche</span><span>Molho da casa</span><span>Batata rústica</span><span>Milkshake cremoso</span><span>Delivery rápido</span>
+    <span>Carne na brasa</span><span>Pão brioche</span><span>Molho da casa</span><span>Batata rústica</span><span>Milkshake cremoso</span><span>Delivery rápido</span>
+  </div>
+</div>
+</div>
+
+<!-- ===== SEÇÃO: SOBRE ===== -->
+<section class="secao sobre" id="sobre">
+  <div class="container sobre-grid">
+    <div class="sobre-foto reveal">
+      <span class="fita" aria-hidden="true"></span>
+      <!-- TROQUE: foto do burger com batata (ou da sua cozinha/equipe) -->
+      <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1000&q=80" alt="Hambúrguer com tomate e cebola roxa ao lado de um copo de batatas fritas" loading="lazy" width="1000" height="800">
+    </div>
+    <div class="reveal">
+      <span class="sticker amarelo">Desde 2017</span>
+      <h2>Começou num food truck. Virou vício no bairro.</h2>
+      <p class="subtitulo">A Brasa nasceu numa kombi no Santa Efigênia com uma churrasqueira e uma receita de molho da vó. Hoje temos casa própria, mas o jeito de fazer é o mesmo:</p>
+      <ol class="passos-brasa">
+        <li><b>1</b><span><strong>Carne moída no dia</strong> — blend de fraldinha e acém, nada de hambúrguer congelado.</span></li>
+        <li><b>2</b><span><strong>Na brasa de verdade</strong> — carvão, grelha e aquele sabor defumado.</span></li>
+        <li><b>3</b><span><strong>Montado na hora</strong> — seu burger sai da chapa direto para a embalagem térmica.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: CARDÁPIO (os itens vêm do "const CARDAPIO" no final do arquivo) ===== -->
+<section class="secao" id="cardapio">
+  <div class="container">
+    <div class="cab reveal">
+      <div><span class="sticker">Cardápio</span><h2>Escolhe o seu <span class="destaque">crime.</span></h2></div>
+      <p class="subtitulo">Clique em “Pedir” e o item já vai escrito na mensagem do WhatsApp.</p>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar cardápio">
+      <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Tudo</button>
+      <button class="filtro" type="button" data-filtro="burgers" aria-pressed="false">Burgers</button>
+      <button class="filtro" type="button" data-filtro="combos" aria-pressed="false">Combos</button>
+      <button class="filtro" type="button" data-filtro="acompanhamentos" aria-pressed="false">Acompanhamentos</button>
+      <button class="filtro" type="button" data-filtro="bebidas" aria-pressed="false">Bebidas</button>
+    </div>
+    <div class="cardapio" id="lista-cardapio" aria-live="polite"></div>
+    <p class="nota-cardapio">Todos os burgers podem ser feitos com pão sem glúten (+ R$ 4). Consulte opções sem lactose.</p>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: MONTE SEU COMBO ===== -->
+<section class="secao combo" id="combo">
+  <div class="container combo-grid">
+    <div class="reveal">
+      <span class="sticker amarelo">Economize</span>
+      <h2>Monte seu combo</h2>
+      <p class="subtitulo">Escolha um burger, um acompanhamento e uma bebida. No combo você ganha <strong>R$ 6 de desconto</strong> em relação ao preço separado.</p>
+      <!-- TROQUE: foto de combo (burger + batata) -->
+      <img class="combo-foto" src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=700&q=80" alt="Hambúrguer servido em tábua de madeira com cesta de batatas fritas" loading="lazy" width="700" height="700">
+    </div>
+    <form class="montador reveal" id="montador" aria-label="Monte seu combo">
+      <fieldset class="etapa"><legend><b>1</b> Burger</legend><div class="opcoes" data-grupo="burgers"></div></fieldset>
+      <fieldset class="etapa"><legend><b>2</b> Acompanhamento</legend><div class="opcoes" data-grupo="acompanhamentos"></div></fieldset>
+      <fieldset class="etapa"><legend><b>3</b> Bebida</legend><div class="opcoes" data-grupo="bebidas"></div></fieldset>
+      <div class="combo-total">
+        <div class="valor" aria-live="polite"><span id="combo-valor">R$ 0,00</span><small id="combo-economia">Escolha os itens</small></div>
+        <a class="btn btn-vermelho" id="combo-pedir" href="#" target="_blank" rel="noopener">Pedir este combo</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: DIFERENCIAIS ===== -->
+<section class="secao" id="diferenciais">
+  <div class="container">
+    <div class="cab reveal"><h2>Por que a Brasa <span class="destaque">é outra coisa</span></h2></div>
+    <div class="difs">
+      <div class="dif reveal"><span class="big">0%</span><h3>Congelado</h3><p>Carne fresca moída todo dia, pão do dia e batata cortada na casa.</p></div>
+      <div class="dif reveal"><span class="big">35'</span><h3>Entrega média</h3><p>Motoboys próprios nos bairros próximos e embalagem que segura o calor.</p></div>
+      <div class="dif reveal"><span class="big">7</span><h3>Molhos da casa</h3><p>Do clássico defumado ao de goiabada com pimenta. Todos feitos aqui.</p></div>
+      <div class="dif reveal"><span class="big">4,9</span><h3>Nota no iFood</h3><p>Mais de 3 mil avaliações. A galera volta — e traz os amigos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: DEPOIMENTOS ===== -->
+<section class="secao" id="depoimentos" style="padding-top:0">
+  <div class="container">
+    <div class="cab reveal"><h2>Quem provou, <span class="destaque">pediu de novo</span></h2></div>
+    <div class="depos">
+      <figure class="depo reveal">
+        <div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>“O Brasa Bacon é absurdo. Chegou quente, pão macio, queijo escorrendo. Virou o nosso pedido de sexta.”</blockquote>
+        <figcaption>Lucas R.<span>Pediu pelo WhatsApp</span></figcaption>
+      </figure>
+      <figure class="depo reveal">
+        <div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>“Melhor smash de BH, sem exagero. A batata rústica com páprica é obrigatória.”</blockquote>
+        <figcaption>Ana Paula S.<span>Cliente do salão</span></figcaption>
+      </figure>
+      <figure class="depo reveal">
+        <div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>“Pedi o combo pro time do escritório e todo mundo elogiou. Atendimento rápido e simpático.”</blockquote>
+        <figcaption>Marcos V.<span>Pedido para empresa</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: DELIVERY (horário + taxa por bairro + iFood) ===== -->
+<section class="secao delivery" id="delivery">
+  <div class="container delivery-grid">
+    <div class="reveal">
+      <span class="sticker">Delivery</span>
+      <h2>Tá com fome? A gente vai até você.</h2>
+      <p class="subtitulo">Peça direto pelo WhatsApp (sem taxa de app) ou, se preferir, pelo iFood.</p>
+      <div class="cartao-horario">
+        <h3>Horário do delivery</h3>
+        <p><span>Terça a quinta</span><strong>18h às 23h30</strong></p>
+        <p><span>Sexta e sábado</span><strong>18h à 0h30</strong></p>
+        <p><span>Domingo</span><strong>18h às 23h</strong></p>
+        <p><span>Segunda</span><strong>Fechado</strong></p>
+      </div>
+      <div class="apps">
+        <a class="btn btn-vermelho" data-whatsapp data-msg="Olá, Brasa! Quero pedir delivery. Meu bairro é: " href="#">Pedir no WhatsApp</a>
+        <a class="btn btn-claro" data-ifood href="#">Pedir no iFood</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 class="titulo-taxas" id="titulo-taxas">Taxa de entrega por bairro</h3>
+      <table class="tabela-taxas" aria-labelledby="titulo-taxas">
+        <thead><tr><th scope="col">Bairro</th><th scope="col">Tempo</th><th scope="col">Taxa</th></tr></thead>
+        <tbody>
+          <tr><td>Santa Efigênia</td><td>25–35 min</td><td class="gratis">Grátis</td></tr>
+          <tr><td>Funcionários</td><td>30–40 min</td><td>R$ 5,00</td></tr>
+          <tr><td>Savassi</td><td>30–40 min</td><td>R$ 6,00</td></tr>
+          <tr><td>Santa Tereza</td><td>35–45 min</td><td>R$ 7,00</td></tr>
+          <tr><td>Centro</td><td>35–45 min</td><td>R$ 7,00</td></tr>
+          <tr><td>Floresta</td><td>35–45 min</td><td>R$ 8,00</td></tr>
+          <tr><td>Serra / Mangabeiras</td><td>40–50 min</td><td>R$ 9,00</td></tr>
+        </tbody>
+      </table>
+      <p class="obs-taxa">Seu bairro não está na lista? Chama no WhatsApp que a gente confere. Pedido mínimo de R$ 30.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: FAQ ===== -->
+<section class="secao" id="faq">
+  <div class="container">
+    <div class="centro reveal" style="margin-bottom:2.5rem">
+      <h2>Perguntas <span class="destaque">frequentes</span></h2>
+    </div>
+    <div class="faq-lista reveal">
+      <details>
+        <summary>Qual o ponto da carne?</summary>
+        <p>Nosso padrão é ao ponto para mal passado, que deixa o blend suculento. Se preferir bem passado, é só avisar no pedido.</p>
+      </details>
+      <details>
+        <summary>Vocês têm opção vegetariana?</summary>
+        <p>Sim! O Brasa Verde leva hambúrguer de grão-de-bico e cogumelos, feito aqui na casa. Peça sem maionese para uma versão vegana.</p>
+      </details>
+      <details>
+        <summary>Quais as formas de pagamento?</summary>
+        <p>Pix, cartões de crédito e débito e dinheiro (avise se precisar de troco). No iFood, o pagamento é pelo próprio app.</p>
+      </details>
+      <details>
+        <summary>Posso retirar no balcão?</summary>
+        <p>Pode sim. Faça o pedido pelo WhatsApp, diga que vai retirar e a gente avisa quando estiver pronto — sem taxa de entrega.</p>
+      </details>
+      <details>
+        <summary>Fazem pedidos para festas e empresas?</summary>
+        <p>Fazemos! Para pedidos acima de 15 burgers, peça com pelo menos 24h de antecedência pelo WhatsApp e consulte condições especiais.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: LOCALIZAÇÃO ===== -->
+<section class="secao" id="local" style="padding-top:0">
+  <div class="container local-grid">
+    <div class="local-info reveal">
+      <h2>Vem comer <span class="destaque">na brasa</span></h2>
+      <h3>Endereço</h3>
+      <p><span data-config="endereco">Rua Pium-í, 870 - Santa Efigênia, Belo Horizonte - MG</span><br>CEP 30310-080</p>
+      <h3>Salão</h3>
+      <p>Terça a domingo, das 18h às 23h30 (sexta e sábado até 0h30).</p>
+      <h3>Telefone</h3>
+      <p><a data-telefone href="#"><span data-config="telefoneExibicao">(31) 99123-4567</span></a></p>
+      <a class="btn btn-amarelo" data-whatsapp data-msg="Olá, Brasa! Quero reservar uma mesa / saber se tem lugar hoje." href="#">Chamar no WhatsApp</a>
+    </div>
+    <div class="mapa reveal">
+      <!-- O mapa é atualizado automaticamente pelo endereço do CONFIG (final do arquivo) -->
+      <iframe data-mapa title="Mapa com a localização da Brasa Burger Co." loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua%20Pium-%C3%AD%2C%20870%20-%20Santa%20Efig%C3%AAnia%2C%20Belo%20Horizonte%20-%20MG&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: CTA FINAL ===== -->
+<section class="secao cta-final">
+  <div class="container reveal">
+    <span class="sticker">Bateu a fome?</span>
+    <h2>Seu burger tá a um clique.</h2>
+    <p>Pediu agora, chega em cerca de 35 minutos. Quentinho, suculento e do jeito que você gosta.</p>
+    <div class="hero-acoes">
+      <a class="btn btn-vermelho" data-whatsapp data-msg="Olá, Brasa! Bateu a fome, quero fazer um pedido 🍔🔥" href="#">Pedir no WhatsApp</a>
+      <a class="btn btn-claro" data-ifood href="#">Ver no iFood</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== SEÇÃO: RODAPÉ ===== -->
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape-grid">
+      <div>
+        <a class="logo" href="#inicio">Brasa<small>Burger Co.</small></a>
+        <p>Hambúrguer artesanal na brasa em Belo Horizonte. Salão e delivery.</p>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a data-whatsapp href="#">WhatsApp: <span data-config="telefoneExibicao">(31) 99123-4567</span></a></li>
+          <li><a data-instagram href="#">Instagram: @<span data-config="instagram">brasaburgerco</span></a></li>
+          <li><a data-ifood href="#">Peça pelo iFood</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#combo">Monte seu combo</a></li>
+          <li><a href="#delivery">Delivery</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <span>© <span data-ano>2026</span> <span data-config="nomeNegocio">Brasa Burger Co.</span> Todos os direitos reservados.</span>
+      <span>Imagens meramente ilustrativas.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== SEÇÃO: BOTÃO FLUTUANTE DO WHATSAPP ===== -->
+<a class="wa-flutuante" data-whatsapp href="#" aria-label="Pedir pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<script>
+/* ================= CONFIGURAÇÃO (troque aqui!) ================= */
+const CONFIG = {
+  nomeNegocio: 'Brasa Burger Co.',
+  whatsapp: '5531991234567',          // 55 + DDD + número, só números
+  mensagemWhatsApp: 'Olá, Brasa! Vim pelo site e quero fazer um pedido.',
+  telefoneExibicao: '(31) 99123-4567',
+  instagram: 'brasaburgerco',         // sem o @
+  endereco: 'Rua Pium-í, 870 - Santa Efigênia, Belo Horizonte - MG',
+  ifood: 'https://www.ifood.com.br/', // cole aqui o link da loja no iFood
+  descontoCombo: 6                    // desconto (R$) do "Monte seu combo"
+};
+
+/* ================= CARDÁPIO (troque aqui!) =================
+   categoria: 'burgers' | 'combos' | 'acompanhamentos' | 'bebidas'
+   preco: use PONTO (ex.: 34.90). foto: '' = desenho automático.
+   selo: texto opcional no cantinho da foto (ex.: 'Mais pedido'). */
+const CARDAPIO = [
+  { nome: 'Brasa Clássico', categoria: 'burgers', preco: 32.90, selo: 'Mais pedido', descricao: 'Blend 160g, cheddar inglês, alface, tomate, cebola roxa e molho da casa no brioche.', foto: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80' },
+  { nome: 'Brasa Bacon', categoria: 'burgers', preco: 38.90, selo: '', descricao: 'Blend 160g, bacon crocante em dobro, cheddar, picles e maionese defumada.', foto: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80' },
+  { nome: 'Double Smash', categoria: 'burgers', preco: 41.90, selo: 'Monstro', descricao: 'Dois smash de 90g, dobro de queijo prato, cebola caramelizada e molho especial.', foto: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80' },
+  { nome: 'Salada Suprema', categoria: 'burgers', preco: 35.90, selo: '', descricao: 'Blend 160g, queijo prata, alface americana, tomate, cebola e maionese verde.', foto: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80' },
+  { nome: 'Brasa Verde', categoria: 'burgers', preco: 33.90, selo: 'Vegetariano', descricao: 'Hambúrguer de grão-de-bico e cogumelos, queijo coalho grelhado, rúcula e tomate confit.', foto: '' },
+  { nome: 'Combo Clássico', categoria: 'combos', preco: 44.90, selo: 'Economize', descricao: 'Brasa Clássico + batata rústica individual + refrigerante lata.', foto: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=80' },
+  { nome: 'Combo Casal', categoria: 'combos', preco: 89.90, selo: 'Para dois', descricao: '2 burgers à escolha + batata grande + 2 refrigerantes lata.', foto: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80' },
+  { nome: 'Batata Rústica', categoria: 'acompanhamentos', preco: 16.90, selo: '', descricao: 'Batata com casca, páprica defumada e maionese da casa. Serve 1–2 pessoas.', foto: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=80' },
+  { nome: 'Onion Rings', categoria: 'acompanhamentos', preco: 18.90, selo: '', descricao: 'Anéis de cebola empanados na cerveja, com molho barbecue.', foto: '' },
+  { nome: 'Milkshake de Morango', categoria: 'bebidas', preco: 19.90, selo: 'Cremoso', descricao: 'Sorvete de baunilha batido com morangos frescos. 400 ml.', foto: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=800&q=80' },
+  { nome: 'Refrigerante lata', categoria: 'bebidas', preco: 7.00, selo: '', descricao: 'Lata 350 ml. Pergunte os sabores disponíveis.', foto: '' },
+  { nome: 'Limonada da casa', categoria: 'bebidas', preco: 11.90, selo: '', descricao: 'Limão espremido na hora, hortelã e gelo. 500 ml.', foto: '' }
+];
+
+/* ===== Daqui para baixo não precisa mexer ===== */
+
+// Monta o link do WhatsApp com mensagem
+function linkWhats(msg) {
+  return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg || CONFIG.mensagemWhatsApp);
+}
+function formatarPreco(valor) {
+  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+// Links de WhatsApp (todo elemento com data-whatsapp; mensagem própria via data-msg)
+document.querySelectorAll('[data-whatsapp]').forEach(function (el) {
+  el.href = linkWhats(el.dataset.msg);
+  el.target = '_blank';
+  el.rel = 'noopener';
+});
+
+// Link de telefone (ligação)
+document.querySelectorAll('[data-telefone]').forEach(function (el) { el.href = 'tel:+' + CONFIG.whatsapp; });
+
+// Instagram e iFood
+document.querySelectorAll('[data-instagram]').forEach(function (el) {
+  el.href = 'https://instagram.com/' + CONFIG.instagram;
+  el.target = '_blank';
+  el.rel = 'noopener';
+});
+document.querySelectorAll('[data-ifood]').forEach(function (el) {
+  el.href = CONFIG.ifood;
+  el.target = '_blank';
+  el.rel = 'noopener';
+});
+
+// Textos preenchidos pelo CONFIG (data-config="nomeDoCampo")
+document.querySelectorAll('[data-config]').forEach(function (el) {
+  const valor = CONFIG[el.dataset.config];
+  if (valor) el.textContent = valor;
+});
+
+// Mapa pelo endereço
+document.querySelectorAll('[data-mapa]').forEach(function (el) {
+  el.src = 'https://www.google.com/maps?q=' + encodeURIComponent(CONFIG.endereco) + '&output=embed';
+});
+
+// Ano atual no rodapé
+document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+// ---------- Cardápio com filtro ----------
+const ICONES = {
+  bebidas: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14h24l-3 28H15z"/><path d="M10 14h28M26 14l4-10h6"/></svg>',
+  acompanhamentos: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 20h24l-3 22H15z"/><path d="M16 20l-2-14M22 20V4M28 20l2-14M34 20l3-10"/></svg>',
+  padrao: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22c0-9 7-14 16-14s16 5 16 14z"/><path d="M6 28h36M8 34h32c0 4-3 6-6 6H14c-3 0-6-2-6-6z"/></svg>'
+};
+const lista = document.getElementById('lista-cardapio');
+
+function criarCard(item) {
+  const card = document.createElement('article');
+  card.className = 'item';
+  const midia = item.foto
+    ? '<img src="' + item.foto + '" alt="' + item.nome + '" loading="lazy" width="800" height="600">'
+    : '<div class="item-arte" role="img" aria-label="' + item.nome + '">' + (ICONES[item.categoria] || ICONES.padrao) + '</div>';
+  card.innerHTML =
+    '<div class="item-foto">' + midia + (item.selo ? '<span class="item-selo">' + item.selo + '</span>' : '') + '</div>' +
+    '<div class="item-corpo"><h3></h3><p></p><div class="item-rodape"><span class="preco">' + formatarPreco(item.preco) + '</span>' +
+    '<a class="btn-pedir" target="_blank" rel="noopener">Pedir</a></div></div>';
+  card.querySelector('h3').textContent = item.nome;
+  card.querySelector('p').textContent = item.descricao;
+  const pedir = card.querySelector('.btn-pedir');
+  pedir.href = linkWhats('Olá, Brasa! Quero pedir: 1x ' + item.nome + ' (' + formatarPreco(item.preco) + ').');
+  pedir.setAttribute('aria-label', 'Pedir ' + item.nome + ' pelo WhatsApp');
+  return card;
+}
+
+function mostrarCardapio(categoria) {
+  lista.innerHTML = '';
+  CARDAPIO.filter(function (item) { return categoria === 'todos' || item.categoria === categoria; })
+    .forEach(function (item) { lista.appendChild(criarCard(item)); });
+}
+document.querySelectorAll('.filtro').forEach(function (botao) {
+  botao.addEventListener('click', function () {
+    document.querySelectorAll('.filtro').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    botao.setAttribute('aria-pressed', 'true');
+    mostrarCardapio(botao.dataset.filtro);
+  });
+});
+mostrarCardapio('todos');
+
+// ---------- Monte seu combo ----------
+const montador = document.getElementById('montador');
+montador.querySelectorAll('.opcoes').forEach(function (grupo) {
+  CARDAPIO.forEach(function (item, i) {
+    if (item.categoria !== grupo.dataset.grupo) return;
+    const rotulo = document.createElement('label');
+    rotulo.className = 'opcao';
+    rotulo.innerHTML = '<input type="radio" name="' + grupo.dataset.grupo + '" value="' + i + '"><span></span>';
+    rotulo.querySelector('span').innerHTML = item.nome.replace(/</g, '&lt;') + '<small>' + formatarPreco(item.preco) + '</small>';
+    grupo.appendChild(rotulo);
+  });
+  const primeiro = grupo.querySelector('input');
+  if (primeiro) primeiro.checked = true;
+});
+
+function atualizarCombo() {
+  const escolhidos = ['burgers', 'acompanhamentos', 'bebidas'].map(function (nome) {
+    const marcado = montador.querySelector('input[name="' + nome + '"]:checked');
+    return marcado ? CARDAPIO[marcado.value] : null;
+  }).filter(Boolean);
+  const soma = escolhidos.reduce(function (t, item) { return t + item.preco; }, 0);
+  const completo = escolhidos.length === 3;
+  const total = completo ? soma - CONFIG.descontoCombo : soma;
+  document.getElementById('combo-valor').textContent = formatarPreco(total);
+  document.getElementById('combo-economia').textContent = completo
+    ? 'Você economiza ' + formatarPreco(CONFIG.descontoCombo)
+    : 'Escolha os 3 itens para ganhar o desconto';
+  const nomes = escolhidos.map(function (item) { return item.nome; }).join(' + ');
+  document.getElementById('combo-pedir').href = linkWhats('Olá, Brasa! Quero montar um combo: ' + nomes + '. Total: ' + formatarPreco(total) + '.');
+}
+montador.addEventListener('change', atualizarCombo);
+montador.addEventListener('submit', function (e) { e.preventDefault(); });
+atualizarCombo();
+
+// Header muda de fundo ao rolar
+const header = document.querySelector('.header');
+function checarRolagem() { header.classList.toggle('rolou', window.scrollY > 40); }
+window.addEventListener('scroll', checarRolagem, { passive: true });
+checarRolagem();
+
+// Menu mobile
+const menuBtn = document.querySelector('.menu-btn');
+const menu = document.getElementById('menu');
+function fecharMenu() {
+  menu.classList.remove('aberto');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.setAttribute('aria-label', 'Abrir menu');
+}
+menuBtn.addEventListener('click', function () {
+  const aberto = menu.classList.toggle('aberto');
+  menuBtn.setAttribute('aria-expanded', String(aberto));
+  menuBtn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+});
+menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', fecharMenu); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharMenu(); });
+
+// Animação de entrada ao rolar
+const itensReveal = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  itensReveal.forEach(function (el) { obs.observe(el); });
+} else {
+  itensReveal.forEach(function (el) { el.classList.add('visivel'); });
+}
+</script>
+<!-- grs:modelo:selo -->
+<script>
+(function () {
+  var DESTINO = "https://wa.me/5512987063836?text=Ol%C3%A1!%20Vi%20o%20modelo%20de%20site%20para%20hamburgueria%20no%20site%20da%20Tchin%20Digital%20e%20quero%20um%20site%20parecido%20para%20o%20meu%20neg%C3%B3cio.";
+  var TEL = "tel:+5512987063836";
+  var FONE = "(12) 98706-3836";
+  var WA = /^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i;
+  var NUMERO = /\(\d{2}\)\s?\d{4,5}-\d{4}/g;
+  function trocar() {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      if (WA.test(a.href)) { a.href = DESTINO; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      else if (/^tel:/i.test(a.getAttribute('href'))) { a.href = TEL; }
+    });
+    // Telefones escritos na página (fora de <script> e <style>)
+    var andar = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode && n.parentNode.nodeName;
+        return p === 'SCRIPT' || p === 'STYLE' ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    for (var n = andar.nextNode(); n; n = andar.nextNode()) {
+      if (NUMERO.test(n.nodeValue)) { NUMERO.lastIndex = 0; n.nodeValue = n.nodeValue.replace(NUMERO, FONE); }
+      NUMERO.lastIndex = 0;
+    }
+  }
+  trocar();
+  document.addEventListener('DOMContentLoaded', trocar);
+  var abrir = window.open;
+  window.open = function (u) {
+    var args = Array.prototype.slice.call(arguments);
+    if (typeof u === 'string' && WA.test(u)) args[0] = DESTINO;
+    return abrir.apply(window, args);
+  };
+})();
+</script>
+<style>
+/* Evita rolagem lateral no celular (ex.: menu escondido fora da tela) */
+html{overflow-x:clip}
+.grs-selo{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 108px);padding:8px 8px 8px 14px;border-radius:999px;background:rgba(13,16,13,.92);color:#f5f4ee;font:500 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);border:1px solid rgba(245,244,238,.2)}
+.grs-selo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grs-selo a{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:#f5f4ee;color:#1a3417;text-decoration:none;font-weight:600}
+.grs-selo a:hover{background:#fff}
+.grs-selo a:focus-visible{outline:2px solid #c9d6b8;outline-offset:2px}
+@media print{.grs-selo{display:none}}
+</style>
+<div class="grs-selo" role="note" aria-label="Aviso: modelo de demonstração">
+  <span>Modelo de demonstração · dados fictícios</span>
+  <a href="/#modelos">Voltar à Tchin Digital</a>
+</div>
+<!-- /grs:modelo:selo -->
+</body>
+</html>

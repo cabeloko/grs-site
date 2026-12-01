@@ -95,6 +95,30 @@ export const portfolioProjects: PortfolioProject[] = [
     description:
       "Tratamentos com valores de referência, equipe com CRO, primeira consulta passo a passo, convênios e mapa.",
   },
+  {
+    slug: "hamburgueria",
+    name: "Hamburgueria",
+    url: "/modelos/hamburgueria.html",
+    category: "Modelo · Alimentação",
+    description:
+      "Cardápio por categorias, monte seu combo, taxas de entrega por bairro, perguntas frequentes e pedido pelo WhatsApp ou iFood.",
+  },
+  {
+    slug: "fisioterapia",
+    name: "Fisioterapia",
+    url: "/modelos/fisioterapia.html",
+    category: "Modelo · Saúde",
+    description:
+      "Tratamentos com valores de referência, diferenciais do atendimento, galeria do espaço, depoimentos e agendamento pelo WhatsApp.",
+  },
+  {
+    slug: "personal-trainer",
+    name: "Personal trainer",
+    url: "/modelos/personal-trainer.html",
+    category: "Modelo · Fitness",
+    description:
+      "Planos presenciais e online, método de trabalho, resultados dos alunos, perguntas frequentes e pedido de aula experimental.",
+  },
 ];
 
 /** Dimensões das capturas (usadas no script e no next/image). */
