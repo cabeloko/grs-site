@@ -313,3 +313,37 @@ export const faqContent = {
     },
   ] satisfies FaqItem[],
 };
+
+export const aboutContent = {
+  eyebrow: "Sobre a Tchin",
+  title: "Grandes ideias nascem de verdadeiras conexões.",
+  paragraphs: [
+    "A Tchin Digital nasceu da amizade entre dois profissionais que, movidos pela paixão, pela criatividade e pelo espírito empreendedor, decidiram unir seus talentos com um propósito em comum: transformar marcas e impulsionar negócios no universo digital.",
+    "Mais do que uma agência de marketing e tecnologia, somos o resultado de uma parceria verdadeira, que acredita no poder das conexões, da inovação e da estratégia para transformar ideias em resultados.",
+    "Combinamos criatividade, conhecimento técnico e visão estratégica para desenvolver soluções em sites institucionais, e-commerce, landing pages, redes sociais, publicidade e identidade visual. Cada projeto é desenvolvido de forma personalizada, respeitando a essência, as necessidades e os objetivos dos nossos clientes.",
+    "Acreditamos que o sucesso de uma marca começa na forma como ela se conecta com as pessoas. Por isso, construímos experiências digitais autênticas, relevantes e impactantes, capazes de fortalecer marcas e criar novas oportunidades de crescimento.",
+    "Carregamos em nossa essência a energia de quem sonha alto, a criatividade de quem pensa diferente e o comprometimento de quem busca a excelência em cada projeto.",
+  ],
+  closing:
+    "Somos a Tchin Digital. Uma amizade que se tornou propósito, uma parceria que transforma ideias e uma agência que impulsiona negócios.",
+  mission: {
+    title: "Nossa missão",
+    text: "Conectar marcas e pessoas por meio da criatividade, da estratégia e da tecnologia, desenvolvendo soluções digitais que agregam valor, fortalecem negócios e geram resultados.",
+  },
+  vision: {
+    title: "Nossa visão",
+    text: "Ser referência em soluções digitais, reconhecida pela excelência, pela inovação e pela capacidade de transformar desafios em oportunidades de crescimento para os nossos clientes.",
+  },
+  values: {
+    title: "Nossos valores",
+    items: [
+      "Criatividade com propósito",
+      "Inovação constante",
+      "Excelência em cada projeto",
+      "Ética e transparência",
+      "Comprometimento com resultados",
+      "Conexões e parcerias verdadeiras",
+      "Paixão pelo que fazemos",
+    ],
+  },
+};

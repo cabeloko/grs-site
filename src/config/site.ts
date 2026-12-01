@@ -56,6 +56,7 @@ export const navItems = [
   { id: "modelos", label: "Modelos" },
   { id: "como-funciona", label: "Como funciona" },
   { id: "contato", label: "Contato" },
+  { id: "sobre", label: "Sobre a Tchin" },
 ] as const;
 
 export type SectionId = (typeof navItems)[number]["id"];

@@ -1,3 +1,4 @@
+import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Differentials } from "@/components/sections/Differentials";
 import { Ecommerce } from "@/components/sections/Ecommerce";
@@ -24,6 +25,7 @@ export default function Home() {
       <Process />
       <Contact />
       <Faq />
+      <About />
     </main>
   );
 }
