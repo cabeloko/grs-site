@@ -49,7 +49,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "nutricionista",
-    name: "Profissionais da saúde",
+    name: "Nutricionista",
     url: "/modelos/nutricionista.html",
     category: "Modelo · Saúde e bem-estar",
     description:
