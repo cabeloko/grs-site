@@ -5,11 +5,11 @@
 
 export const heroContent = {
   eyebrow: "Agência digital",
-  title: "Sua marca, novos mercados, infinitas possibilidades.",
+  title: "Seu negócio, novos mercados, infinitas possibilidades.",
   subtitle:
     "Criamos lojas virtuais, sites, landing pages, identidades de marca e cuidamos das suas redes sociais. Tecnologia, design e estratégia para o seu negócio vender mais no digital.",
   support: "Atendimento para todo o Brasil.",
-  primaryCta: "Solicitar orçamento",
+  primaryCta: "Vamos conversar",
   secondaryCta: "Conheça os serviços",
 };
 
@@ -227,7 +227,7 @@ export const processContent = {
     },
   ],
   ctaTitle: "Vamos conversar sobre o seu projeto?",
-  ctaButton: "Solicitar orçamento",
+  ctaButton: "Fale conosco",
 };
 
 export const portfolioContent = {
@@ -243,7 +243,7 @@ export const portfolioContent = {
 
 export const contactContent = {
   eyebrow: "Contato",
-  title: "Solicite seu orçamento",
+  title: "Solicite seu orçamento sem compromisso",
   subtitle:
     "Preencha os campos abaixo e sua mensagem chega pronta no nosso WhatsApp.",
   alternativesTitle: "Prefere falar diretamente?",

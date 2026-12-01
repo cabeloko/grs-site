@@ -44,7 +44,7 @@ ${HEAD_END}`;
 /** Mensagem enviada à Tchin Digital a partir de um modelo. */
 function whatsappMessage(label?: string) {
   return label
-    ? `Olá! Vi o modelo de site para ${label} no site da Tchin Digital e quero um site parecido para o meu negócio.`
+    ? `Olá! Vi o modelo de site para ${label.toLowerCase()} no site da Tchin Digital e quero um site parecido para o meu negócio.`
     : "Olá! Vi um modelo de site no site da Tchin Digital e quero um site parecido para o meu negócio.";
 }
 
@@ -144,7 +144,7 @@ async function main() {
   }
 
   // Título para a mensagem do WhatsApp: argumento > cadastro em portfolio.ts
-  const fromConfig = portfolioProjects.find((p) => p.slug === slug)?.name.replace(/^Site para\s+/i, "");
+  const fromConfig = portfolioProjects.find((p) => p.slug === slug)?.name;
   const label = labelArg?.trim() || fromConfig;
   if (!label) {
     console.warn(`! "${slug}" ainda não está em portfolio.ts: usando mensagem genérica no WhatsApp.`);

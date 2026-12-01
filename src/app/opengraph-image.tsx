@@ -39,7 +39,7 @@ export default async function OpengraphImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 66, fontWeight: 600, lineHeight: 1.02, letterSpacing: -2.5 }}>
-              Sua marca, novos mercados, infinitas possibilidades.
+              Seu negócio, novos mercados, infinitas possibilidades.
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 30, fontFamily: "JetBrains Mono", fontSize: 18, color: moss }}>
               <div style={{ width: 10, height: 10, borderRadius: 9999, background: moss }} />

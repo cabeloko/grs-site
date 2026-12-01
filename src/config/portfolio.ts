@@ -1,5 +1,5 @@
 /**
- * Modelos de site exibidos na seção "Modelos de site".
+ * Modelos exibidos na seção "Modelos de site".
  *
  * Para adicionar um modelo:
  * 1. Prepare o HTML:  npm run modelo -- <arquivo.html> <slug>
@@ -25,7 +25,7 @@ export type PortfolioProject = {
 export const portfolioProjects: PortfolioProject[] = [
   {
     slug: "estudio-de-fotografia",
-    name: "Site para estúdio de fotografia",
+    name: "Fotografia",
     url: "/modelos/estudio-de-fotografia.html",
     category: "Modelo · Fotografia",
     description:
@@ -33,7 +33,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "nail-designer",
-    name: "Site para nail designer",
+    name: "Nail designer",
     url: "/modelos/nail-designer.html",
     category: "Modelo · Beleza e estética",
     description:
@@ -41,15 +41,15 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "escola-de-musica",
-    name: "Site para escola de música",
+    name: "Escolas",
     url: "/modelos/escola-de-musica.html",
     category: "Modelo · Educação",
     description:
-      "Aulas por instrumento com mensalidades, trilha de evolução do aluno, galeria da escola e pedido de aula experimental.",
+      "Cursos e turmas com mensalidades, trilha de evolução do aluno, galeria da escola e pedido de aula experimental.",
   },
   {
     slug: "nutricionista",
-    name: "Site para nutricionista",
+    name: "Profissionais da saúde",
     url: "/modelos/nutricionista.html",
     category: "Modelo · Saúde e bem-estar",
     description:
@@ -57,7 +57,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "psicologa",
-    name: "Site para psicóloga",
+    name: "Psicologia",
     url: "/modelos/psicologa.html",
     category: "Modelo · Saúde mental",
     description:
@@ -65,7 +65,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "confeitaria",
-    name: "Site para confeitaria",
+    name: "Confeitaria",
     url: "/modelos/confeitaria.html",
     category: "Modelo · Alimentação",
     description:
@@ -73,7 +73,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "pet-shop",
-    name: "Site para pet shop",
+    name: "Pet shop",
     url: "/modelos/pet-shop.html",
     category: "Modelo · Pet",
     description:
@@ -81,7 +81,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "clinica-de-estetica",
-    name: "Site para clínica de estética",
+    name: "Estética",
     url: "/modelos/clinica-de-estetica.html",
     category: "Modelo · Beleza e estética",
     description:
@@ -89,7 +89,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "clinica-odontologica",
-    name: "Site para clínica odontológica",
+    name: "Odontologia",
     url: "/modelos/clinica-odontologica.html",
     category: "Modelo · Saúde",
     description:

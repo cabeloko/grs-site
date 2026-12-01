@@ -155,7 +155,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <ButtonLink href={quoteHref} className="max-sm:hidden">
-            Solicitar orçamento
+            Vamos conversar
           </ButtonLink>
 
           <button
@@ -214,7 +214,7 @@ export function Header() {
               className="mt-8 w-full"
               onClick={() => close(false)}
             >
-              Solicitar orçamento
+              Vamos conversar
             </ButtonLink>
           </Container>
         </nav>

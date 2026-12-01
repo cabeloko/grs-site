@@ -7,7 +7,7 @@
 export const siteConfig = {
   name: "Tchin Digital",
   shortName: "Tchin",
-  tagline: "Sua marca, novos mercados, infinitas possibilidades.",
+  tagline: "Seu negócio, novos mercados, infinitas possibilidades.",
   description:
     "Agência digital: e-commerce e lojas virtuais, landing pages, sites institucionais, gestão de redes sociais e design de marca. Atendimento remoto para todo o Brasil.",
   institutional:
